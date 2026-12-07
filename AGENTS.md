@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Wedding site
+- Content lives in src/data/*; sections with empty data are hidden in src/routes/index.tsx (Padrinhos shows an "em andamento" card instead). Why: never show invented couple info.
+- src/lib/backend.ts is a stub; RSVP fails honestly until a backend exists.
