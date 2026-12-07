@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { Reveal } from "./Reveal";
-
+import { cn } from "@/lib/utils";
 import { faqs as FAQS } from "@/data/faq";
 
 export function FAQAccordion() {
@@ -11,46 +11,62 @@ export function FAQAccordion() {
   return (
     <section id="faq" className="py-24 md:py-32 bg-background">
       <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <SectionTitle
-          eyebrow="Perguntas Frequentes"
-          title="Tudo que você precisa saber"
-        />
+        <SectionTitle eyebrow="Perguntas Frequentes" title="Tudo que você precisa saber" />
 
         <Reveal>
-          <ul className="space-y-3">
+          <ul className="space-y-3.5">
             {FAQS.map((f, i) => {
               const isOpen = open === i;
               return (
                 <li
                   key={f.q}
-                  className={[
-                    "rounded-2xl border bg-card transition-all duration-300",
-                    isOpen ? "border-primary/40 shadow-soft" : "border-border shadow-card",
-                  ].join(" ")}
+                  className={cn(
+                    "relative overflow-hidden rounded-2xl border bg-card transition-all duration-300",
+                    isOpen
+                      ? "border-primary/40 shadow-soft"
+                      : "border-border shadow-card hover:border-primary/25",
+                  )}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-gradient-to-b from-sun via-primary to-rose transition-opacity duration-300",
+                      isOpen ? "opacity-100" : "opacity-0",
+                    )}
+                  />
                   <button
+                    type="button"
                     onClick={() => setOpen(isOpen ? null : i)}
+                    aria-expanded={isOpen}
                     className="w-full flex items-center justify-between gap-4 text-left px-6 py-5"
                   >
-                    <span className="font-display text-base md:text-lg text-foreground">
-                      {f.q}
+                    <span className="flex items-baseline gap-3.5">
+                      <span className="font-display text-xs tracking-[0.2em] text-gold tabular-nums">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-display text-base md:text-lg text-foreground">
+                        {f.q}
+                      </span>
                     </span>
-                    <Plus
-                      size={18}
-                      className={[
-                        "shrink-0 text-primary transition-transform duration-300",
-                        isOpen ? "rotate-45" : "",
-                      ].join(" ")}
-                    />
+                    <span
+                      className={cn(
+                        "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
+                        isOpen
+                          ? "border-primary/30 bg-blush text-primary rotate-45"
+                          : "border-border text-primary",
+                      )}
+                    >
+                      <Plus size={16} />
+                    </span>
                   </button>
                   <div
-                    className={[
+                    className={cn(
                       "grid transition-all duration-500 ease-out",
                       isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                    ].join(" ")}
+                    )}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-6 pb-6 text-sm md:text-base text-muted-foreground leading-relaxed">
+                      <p className="pl-14 pr-6 pb-6 text-sm md:text-base text-muted-foreground leading-relaxed">
                         {f.a}
                       </p>
                     </div>

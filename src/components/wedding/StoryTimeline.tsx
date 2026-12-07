@@ -16,10 +16,7 @@ export function StoryTimeline() {
   return (
     <section id="historia" className="relative py-24 md:py-32 bg-gradient-romantic">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionTitle
-          eyebrow="Nossa História"
-          title="Os capítulos que nos trouxeram até aqui"
-                  />
+        <SectionTitle eyebrow="Nossa História" title="Os capítulos que nos trouxeram até aqui" />
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 items-start">
           {/* Timeline */}
@@ -33,7 +30,7 @@ export function StoryTimeline() {
                     {/* Chapter marker */}
                     <span className="absolute left-4 md:left-5 -translate-x-1/2 top-6 w-3 h-3 rounded-full bg-primary ring-4 ring-background z-10" />
 
-                    <article className="rounded-2xl bg-background/70 backdrop-blur-sm shadow-soft px-6 py-6 md:px-8 md:py-7 border border-primary/10">
+                    <article className="rounded-3xl bg-background/80 backdrop-blur-md shadow-soft hover:shadow-elegant transition-all duration-500 px-6 py-6 md:px-8 md:py-7 border border-primary/15">
                       <div className="flex items-baseline gap-3">
                         <span className="font-display text-sm text-gold/80">
                           {String(idx + 1).padStart(2, "0")}
@@ -57,31 +54,33 @@ export function StoryTimeline() {
           </div>
 
           {/* Desktop photo composition */}
-          {collage.length > 0 && <Reveal className="hidden lg:block lg:sticky lg:top-28">
-            <div className="space-y-5">
-              {collage.map((photo, i) => (
-                <div
-                  key={photo.src}
-                  className={[
-                    "overflow-hidden rounded-2xl shadow-soft bg-blush",
-                    i === 1 ? "aspect-[4/5] ml-8" : "aspect-[4/3]",
-                  ].join(" ")}
-                >
-                  <img
-                    src={photo.src}
-                    srcSet={photo.srcSet}
-                    sizes="20rem"
-                    alt="Bárbara e Rafael"
-                    width={1600}
-                    height={2400}
-                    loading="lazy"
-                    decoding="async"
-                    className={`w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105 ${photo.desktopPosition}`}
-                  />
-                </div>
-              ))}
-            </div>
-          </Reveal>}
+          {collage.length > 0 && (
+            <Reveal className="hidden lg:block lg:sticky lg:top-28">
+              <div className="space-y-5">
+                {collage.map((photo, i) => (
+                  <div
+                    key={photo.src}
+                    className={[
+                      "overflow-hidden rounded-2xl shadow-soft bg-blush",
+                      i === 1 ? "aspect-[4/5] ml-8" : "aspect-[4/3]",
+                    ].join(" ")}
+                  >
+                    <img
+                      src={photo.src}
+                      srcSet={photo.srcSet}
+                      sizes="20rem"
+                      alt="Bárbara e Rafael"
+                      width={1600}
+                      height={2400}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover transition-transform duration-[1200ms] hover:scale-105 ${photo.desktopPosition}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

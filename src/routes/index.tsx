@@ -25,7 +25,10 @@ export const Route = createFileRoute("/")({
           "Casamento de Bárbara e Rafael — 25/02/2028, às 16h30, no Villa Vezzane, em Mairiporã/SP. Confirme sua presença.",
       },
       { property: "og:title", content: "Bárbara & Rafael · 25.02.2028" },
-      { property: "og:description", content: "25 de fevereiro de 2028 · Villa Vezzane, Mairiporã/SP" },
+      {
+        property: "og:description",
+        content: "25 de fevereiro de 2028 · Villa Vezzane, Mairiporã/SP",
+      },
     ],
   }),
   component: Home,
@@ -33,7 +36,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground antialiased">
+    <div className="min-h-screen bg-background bg-paper-grain text-foreground antialiased">
       <Header />
       <main>
         <Hero />

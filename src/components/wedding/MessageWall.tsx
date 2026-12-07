@@ -1,10 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { MessageCircleHeart, Quote } from "lucide-react";
+import { MessageCircleHeart, PenLine, Quote } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { Reveal } from "./Reveal";
-
 import { loadPublicMessages } from "@/lib/backend";
-
 
 export function MessageWall() {
   const query = useQuery({
@@ -15,8 +13,10 @@ export function MessageWall() {
   const messages = query.data ?? [];
 
   return (
-    <section className="py-24 md:py-32 bg-gradient-blush">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+    <section className="relative py-24 md:py-32 bg-gradient-blush overflow-hidden">
+      <div className="pointer-events-none absolute -top-24 right-[-8%] h-72 w-72 rounded-full bg-sun/15 blur-3xl" />
+
+      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <SectionTitle
           eyebrow="Mural de Mensagens"
           title="Palavras que ficarão para sempre"
@@ -26,7 +26,7 @@ export function MessageWall() {
         {query.isLoading ? (
           <MessageSkeleton />
         ) : query.isError ? (
-          <div className="rounded-2xl border border-border bg-card/70 px-6 py-10 text-center">
+          <div className="rounded-3xl border border-border bg-card/75 backdrop-blur-sm px-6 py-10 text-center shadow-card">
             <p className="text-sm text-muted-foreground">
               Não foi possível carregar as mensagens agora.
             </p>
@@ -39,26 +39,45 @@ export function MessageWall() {
             </button>
           </div>
         ) : messages.length === 0 ? (
-          <Reveal>
-            <div className="rounded-2xl border border-dashed border-border bg-card/60 px-6 py-12 text-center">
-              <MessageCircleHeart className="mx-auto h-9 w-9 text-primary/50" />
-              <p className="mt-4 font-display text-xl">As mensagens aparecerão aqui</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Deixe a sua junto com a confirmação de presença.
-              </p>
+          <Reveal variant="scale">
+            <div className="mx-auto max-w-xl rounded-[2rem] border border-border/80 bg-card/70 backdrop-blur-md p-3 shadow-card">
+              <div className="rounded-[1.5rem] border border-dashed border-gold/45 bg-background/60 px-6 py-12 text-center">
+                <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blush text-primary shadow-card">
+                  <MessageCircleHeart className="h-7 w-7" />
+                </div>
+                <p className="mt-5 font-display text-2xl text-foreground">
+                  As mensagens aparecerão aqui
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
+                  Deixe a sua junto com a confirmação de presença para guardar esse carinho com a
+                  gente.
+                </p>
+                <a
+                  href="#rsvp"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+                >
+                  <PenLine size={14} />
+                  Escrever recado
+                </a>
+              </div>
             </div>
           </Reveal>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {messages.map((item, index) => (
               <Reveal key={item.id} delay={(index % 3) * 80}>
-                <article className="h-full rounded-2xl bg-card/80 backdrop-blur border border-border p-7 shadow-card hover:shadow-soft transition-all duration-500">
-                  <Quote className="text-primary/40 mb-3" size={28} />
-                  <p className="whitespace-pre-wrap text-foreground/85 leading-relaxed italic">
-                    “{item.message}”
-                  </p>
-                  <div className="mt-5 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full bg-blush flex items-center justify-center text-primary font-display text-sm shrink-0">
+                <article className="group h-full flex flex-col justify-between rounded-3xl bg-card/85 backdrop-blur-md border border-border p-7 shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all duration-500">
+                  <div>
+                    <Quote
+                      className="text-primary/35 mb-3 transition-transform duration-500 group-hover:scale-110"
+                      size={28}
+                    />
+                    <p className="whitespace-pre-wrap text-foreground/85 leading-relaxed italic">
+                      “{item.message}”
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-border/60 flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-blush border border-primary/15 flex items-center justify-center text-primary font-display text-sm shrink-0">
                       {item.name.charAt(0)}
                     </div>
                     <span className="text-sm font-medium text-foreground">{item.name}</span>
@@ -79,10 +98,9 @@ function MessageSkeleton() {
       {Array.from({ length: 3 }).map((_, index) => (
         <div
           key={index}
-          className="h-52 animate-pulse rounded-2xl border border-border bg-card/60"
+          className="h-52 animate-pulse rounded-3xl border border-border bg-card/60"
         />
       ))}
     </div>
   );
 }
-

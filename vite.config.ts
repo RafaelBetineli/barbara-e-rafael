@@ -15,4 +15,15 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      allowedHosts: [".trycloudflare.com"],
+      proxy: {
+        "/__l5e": {
+          target: "https://barbara-e-rafael.lovable.app",
+          changeOrigin: true,
+        },
+      },
+    },
+  },
 });

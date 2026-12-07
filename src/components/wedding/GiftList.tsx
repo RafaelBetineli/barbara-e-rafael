@@ -116,13 +116,7 @@ function PixDialog({ children }: { children: React.ReactNode }) {
         </DialogHeader>
 
         <div className="mx-auto my-5 rounded-2xl border border-border bg-white p-3 shadow-card">
-          <QRCodeSVG
-            value={pixCopyPaste}
-            size={208}
-            level="M"
-            marginSize={1}
-            title="QR Code Pix"
-          />
+          <QRCodeSVG value={pixCopyPaste} size={208} level="M" marginSize={1} title="QR Code Pix" />
         </div>
 
         <div className="rounded-2xl border border-border bg-background p-4">

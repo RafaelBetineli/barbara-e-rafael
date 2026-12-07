@@ -1,28 +1,49 @@
-# Barbara E Rafael
+# Bárbara & Rafael — Site de Casamento
 
-Como temos poucos créditos restantes, gere apenas o front-end para mim, deixe para implementar o back-end depois
+Site do casamento de Bárbara e Rafael (**25 de fevereiro de 2028 · 16h30 · Villa Vezzane, Mairiporã/SP**), construído com React, TanStack Start, Vite e Tailwind CSS v4.
 
-https://github.com/RafaelBetineli/website_lucas_leticia
+- **Aplicação publicada:** https://barbara-e-rafael.lovable.app
+- **Editor no Lovable:** https://lovable.dev/projects/6fc709d8-c034-44a3-bd65-60cdbca345a5
 
-This project was built with [Lovable](https://lovable.dev).
+## Estrutura do projeto
 
-**Live app**: https://barbara-e-rafael.lovable.app
+```text
+├── public/                 # Arquivos estáticos servidos na raiz (favicon, robots.txt)
+├── src/
+│   ├── assets/             # Fotos do casal (.asset.json), local e monograma
+│   ├── components/
+│   │   ├── ui/             # Primitivos de UI utilizados pelo projeto
+│   │   └── wedding/        # Seções e ornamentos da página do casamento
+│   ├── data/               # Conteúdo do site (casal, galeria, padrinhos, presentes, pix, FAQ)
+│   ├── hooks/              # Hooks React (ex.: animação de reveal ao rolar)
+│   ├── lib/                # Utilitários (Pix estático, stub de backend, classes, erros)
+│   ├── routes/             # Rotas do TanStack Router (__root.tsx e index.tsx)
+│   └── test/               # Configuração e testes com Vitest
+├── AGENTS.md               # Convenções do projeto e integração com o Lovable
+├── package.json            # Dependências e scripts
+└── vite.config.ts          # Configuração do Vite e TanStack Start
+```
 
-## Build with Lovable
+## Conteúdo e estado atual
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6fc709d8-c034-44a3-bd65-60cdbca345a5).
+- O conteúdo das seções fica centralizado em `src/data/*`. Seções com listas vazias (`story`, `reception`, `gifts`, `groomsmen`) permanecem ocultas automaticamente em `src/routes/index.tsx` (ou exibem aviso de "em andamento" no caso de padrinhos).
+- O envio de confirmação de presença e mural de recados usa atualmente o stub `src/lib/backend.ts` até que um back-end seja conectado.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Desenvolvimento local
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+### Scripts disponíveis
+
+| Comando             | Descrição                                           |
+| ------------------- | --------------------------------------------------- |
+| `bun run dev`       | Inicia o servidor de desenvolvimento Vite           |
+| `bun run build`     | Gera o build de produção                            |
+| `bun run preview`   | Pré-visualiza o build localmente                    |
+| `bun run lint`      | Executa ESLint + verificação de formatação Prettier |
+| `bun run typecheck` | Executa verificação de tipos com `tsc --noEmit`     |
+| `bun run format`    | Formata os arquivos com Prettier                    |
+| `bun run test`      | Executa a suíte de testes com Vitest                |

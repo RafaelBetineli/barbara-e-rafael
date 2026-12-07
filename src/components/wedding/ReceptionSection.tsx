@@ -20,14 +20,13 @@ export function ReceptionSection() {
             const Icon = ICONS[it.icon] ?? Info;
             return (
               <Reveal key={it.title} delay={i * 80}>
-                <div className="group h-full rounded-2xl bg-card border border-border p-7 shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all duration-500">
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blush text-primary mb-5 group-hover:scale-110 transition-transform">
+                <div className="group relative h-full rounded-3xl bg-card border border-border p-7 shadow-card hover:shadow-elegant hover:-translate-y-1.5 transition-all duration-500 overflow-hidden">
+                  <div className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush border border-primary/10 text-primary mb-5 group-hover:scale-110 transition-transform">
                     <Icon size={20} />
                   </div>
                   <h3 className="font-display text-xl text-foreground">{it.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    {it.text}
-                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{it.text}</p>
                 </div>
               </Reveal>
             );

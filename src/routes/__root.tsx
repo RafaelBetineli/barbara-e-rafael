@@ -82,10 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Bárbara & Rafael · 25.02.2028" },
-      { name: "description", content: "Casamento de Bárbara e Rafael — 25 de fevereiro de 2028, Villa Vezzane, Mairiporã/SP." },
+      {
+        name: "description",
+        content:
+          "Casamento de Bárbara e Rafael — 25 de fevereiro de 2028, Villa Vezzane, Mairiporã/SP.",
+      },
       { name: "author", content: "Bárbara & Rafael" },
       { property: "og:title", content: "Bárbara & Rafael · 25.02.2028" },
-      { property: "og:description", content: "Casamento de Bárbara e Rafael — 25 de fevereiro de 2028, Villa Vezzane, Mairiporã/SP." },
+      {
+        property: "og:description",
+        content:
+          "Casamento de Bárbara e Rafael — 25 de fevereiro de 2028, Villa Vezzane, Mairiporã/SP.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
