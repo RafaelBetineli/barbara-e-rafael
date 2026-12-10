@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Check, Mail, MailOpen, Pencil, Send, Sparkles, Users } from "lucide-react";
+import { Check, Feather, Mail, MailOpen, Pencil, Send, Sparkles } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { Reveal } from "./Reveal";
 import { BotanicalCrest, SunMotes } from "./Ornaments";
@@ -13,7 +13,6 @@ interface RSVPData {
   phone: string;
   email: string;
   guests: number;
-  diet: string;
   message: string;
   publishMessage: boolean;
 }
@@ -26,7 +25,6 @@ const INITIAL: RSVPData = {
   phone: "",
   email: "",
   guests: 1,
-  diet: "",
   message: "",
   publishMessage: false,
 };
@@ -88,7 +86,7 @@ export function RSVPForm() {
     after(90, () => setFlapOpen(true));
     // 2. Ao passar de 90°, aba vai para trás da carta que emerge
     after(290, () => setFlapBehind(true));
-    // 3. Carta sobe completamente e desdobra o formulário
+    // 3. Carta sobe completamente e desdobra a carta-resposta
     after(880, () => setStage("open"));
   };
 
@@ -142,7 +140,7 @@ export function RSVPForm() {
         phone: data.phone.trim(),
         email: data.email.trim() || null,
         guest_count: data.guests,
-        dietary_restrictions: data.diet.trim() || null,
+        dietary_restrictions: null,
         message: data.message.trim() || null,
         message_public: Boolean(data.message.trim()) && data.publishMessage,
       });
@@ -179,8 +177,8 @@ export function RSVPForm() {
           title="Vem celebrar com a gente?"
           subtitle={
             wedding.rsvpDeadline
-              ? `Abra o envelope e responda seu convite até ${wedding.rsvpDeadline}.`
-              : "Abra o envelope abaixo para nos contar quem vai com você e deixar seu recado."
+              ? `Abra o envelope e responda sua carta até ${wedding.rsvpDeadline}.`
+              : "Abra o envelope abaixo para assinar sua carta-resposta e confirmar presença."
           }
         />
 
@@ -194,7 +192,7 @@ export function RSVPForm() {
               onCollapse={collapseToSealed}
             />
           ) : stage === "sent" ? (
-            <SentCard guestName={data.fullName} onReset={resetAll} />
+            <SentCard data={data} onReset={resetAll} />
           ) : (
             <EnvelopeStageView
               stage={stage}
@@ -313,7 +311,7 @@ function EnvelopeStageView({
           }
           role={canOpenByClick ? "button" : undefined}
           tabIndex={canOpenByClick ? 0 : undefined}
-          aria-label={canOpenByClick ? "Abrir envelope para preencher confirmação" : undefined}
+          aria-label={canOpenByClick ? "Abrir envelope para assinar carta-resposta" : undefined}
           style={{
             transform:
               canOpenByClick && tilt.active
@@ -350,8 +348,8 @@ function EnvelopeStageView({
             <div className="relative flex h-full flex-col items-center justify-start px-6 pt-5 sm:pt-7 text-center overflow-hidden rounded-2xl">
               <div className="pointer-events-none absolute inset-2.5 rounded-xl border border-gold/20" />
               <BotanicalCrest className="h-3.5 w-7 opacity-80" />
-              <p className="mt-2 font-display text-sm sm:text-base text-foreground/85">
-                Carta de Confirmação
+              <p className="mt-2 font-display italic text-sm sm:text-base text-foreground/85">
+                Queridos {wedding.couple.groom} &amp; {wedding.couple.bride},
               </p>
               {addressedName && (
                 <p className="mt-1 text-[11px] uppercase tracking-[0.22em] text-primary/80">
@@ -415,7 +413,7 @@ function EnvelopeStageView({
               {isConfirming || isSending ? (
                 <div className="space-y-1">
                   <p className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
-                    Remetente selado
+                    Carta assinada e selada
                   </p>
                   <p className="font-display text-base sm:text-lg text-foreground">
                     {addressedName || "Convidado"} ·{" "}
@@ -533,19 +531,19 @@ function EnvelopeStageView({
         <div className="mt-6 rounded-3xl border border-gold/30 bg-card p-6 sm:p-7 shadow-card text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="inline-flex items-center gap-2 rounded-full bg-blush px-3.5 py-1 text-[11px] uppercase tracking-[0.22em] text-primary font-medium">
             <Mail size={13} />
-            Carta fechada e selada
+            Carta dobrada e selada
           </div>
 
           <h3 className="mt-3 font-display text-2xl sm:text-3xl text-foreground">
             Tudo pronto para o envio?
           </h3>
           <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-            {guestFirstName ? `${guestFirstName}, ` : ""}sua carta para{" "}
+            {guestFirstName ? `${guestFirstName}, ` : ""}sua carta-resposta para{" "}
             <strong className="font-medium text-foreground">
               {data.guests} {data.guests === 1 ? "convidado" : "convidados"}
             </strong>{" "}
-            está pronta dentro do envelope ({data.phone}).
-            {data.message.trim() ? " Sua mensagem carinhosa também foi incluída." : ""}
+            está selada no envelope ({data.phone}).
+            {data.message.trim() ? " Seu bilhete no verso também foi guardado." : ""}
           </p>
 
           {submitError && (
@@ -584,6 +582,9 @@ function EnvelopeStageView({
   );
 }
 
+const inlineInputCls =
+  "inline-block max-w-full bg-transparent border-b-2 border-dashed border-gold/60 px-2 py-0.5 text-base sm:text-[17px] font-medium text-primary placeholder:font-normal placeholder:text-muted-foreground/55 focus:outline-none focus:border-solid focus:border-primary focus:bg-blush/35 rounded-t-md transition-colors";
+
 function LetterCard({
   data,
   update,
@@ -598,24 +599,33 @@ function LetterCard({
   onCollapse: () => void;
 }) {
   const stagger = (ms: number): CSSProperties => ({ "--field-delay": `${ms}ms` }) as CSSProperties;
+  const signatureName = data.fullName.trim();
 
   return (
     <div
       className={cn(
-        "relative rounded-[2rem] bg-card border border-border/90 shadow-elegant p-2.5 sm:p-3.5",
+        "relative rounded-[2rem] bg-gradient-to-b from-[#fffefb] via-[#fffcf6] to-[#faf2e6] border border-gold/35 shadow-elegant p-2.5 sm:p-4",
         isClosing ? "animate-letter-tuck pointer-events-none" : "animate-letter-unfold",
       )}
     >
-      <div className="relative rounded-[1.5rem] border border-gold/25 bg-card p-6 sm:p-8 md:p-10 overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/8 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-sun/12 blur-3xl pointer-events-none" />
+      <div className="relative rounded-[1.5rem] border border-gold/25 bg-[#fffdf9]/90 p-6 sm:p-9 md:p-11 overflow-hidden">
+        {/* Soft stationery corner glows + subtle monogram watermark */}
+        <div className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/8 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-sun/14 blur-3xl" />
+        <img
+          src={monogramImage}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-6 top-16 h-24 w-24 object-contain opacity-[0.045] select-none"
+        />
 
-        <form onSubmit={onSubmit} className="grid gap-5 relative">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border/70 animate-field-rise">
+        <form onSubmit={onSubmit} className="relative space-y-6">
+          {/* Stationery letterhead bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gold/25 animate-field-rise">
             <div className="flex items-center gap-2.5">
-              <BotanicalCrest className="h-3.5 w-7 opacity-80" />
-              <span className="text-xs uppercase tracking-[0.24em] text-gold font-medium">
-                Carta de Confirmação
+              <BotanicalCrest className="h-3.5 w-7 opacity-85" />
+              <span className="text-[11px] uppercase tracking-[0.26em] text-gold font-medium">
+                Carta-Resposta · {wedding.dateShort}
               </span>
             </div>
             <button
@@ -627,148 +637,180 @@ function LetterCard({
             </button>
           </div>
 
-          <div className="animate-field-rise" style={stagger(40)}>
-            <Field label="Nome completo" required>
+          {/* Postmark & Salutation */}
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-2 animate-field-rise"
+            style={stagger(40)}
+          >
+            <p className="font-display italic text-2xl sm:text-3xl text-foreground">
+              Queridos {wedding.couple.groom} &amp; {wedding.couple.bride},
+            </p>
+            <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+              Mairiporã · Villa Vezzane
+            </span>
+          </div>
+
+          {/* Paragraph 1: Name + Guest count inline in the letter prose */}
+          <div
+            className="animate-field-rise text-base sm:text-[17px] leading-[2.3] text-foreground/90"
+            style={stagger(80)}
+          >
+            <span>Eu, </span>
+            <span className="relative inline-flex items-baseline max-w-full">
               <input
                 required
                 minLength={2}
                 maxLength={120}
+                aria-label="Seu nome completo"
                 value={data.fullName}
                 onChange={(e) => update("fullName", e.target.value)}
-                className={inputCls}
-                placeholder="Seu nome"
+                placeholder="seu nome completo *"
+                className={cn(inlineInputCls, "w-56 sm:w-64 font-display")}
               />
-            </Field>
+            </span>
+            <span>, recebi o convite com muita alegria e estarei presente com </span>
+            <span
+              className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-champagne/80 px-1.5 py-1 align-middle shadow-card"
+              role="radiogroup"
+              aria-label="Quantidade de convidados"
+            >
+              {[1, 2, 3, 4, 5].map((n) => {
+                const active = data.guests === n;
+                return (
+                  <button
+                    key={n}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => update("guests", n)}
+                    className={cn(
+                      "h-7 w-7 rounded-full text-xs font-semibold transition-all",
+                      active
+                        ? "bg-primary text-primary-foreground shadow-soft scale-105"
+                        : "text-foreground/75 hover:bg-blush hover:text-foreground",
+                    )}
+                  >
+                    {n}
+                  </button>
+                );
+              })}
+            </span>
+            <span>
+              {" "}
+              {data.guests === 1 ? "pessoa" : "pessoas"} para brindar esse fim de tarde com vocês.
+            </span>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-5 animate-field-rise" style={stagger(80)}>
-            <Field label="Telefone" required>
-              <input
-                required
-                type="tel"
-                minLength={8}
-                maxLength={30}
-                value={data.phone}
-                onChange={(e) => update("phone", e.target.value)}
-                className={inputCls}
-                placeholder="(00) 00000-0000"
-              />
-            </Field>
-            <Field label="E-mail">
-              <input
-                type="email"
-                maxLength={254}
-                value={data.email}
-                onChange={(e) => update("email", e.target.value)}
-                className={inputCls}
-                placeholder="voce@email.com"
-              />
-            </Field>
-          </div>
-
+          {/* Paragraph 2: Phone & optional email inline */}
           <div
-            className="grid sm:grid-cols-2 gap-5 items-start animate-field-rise"
+            className="animate-field-rise text-base sm:text-[17px] leading-[2.3] text-foreground/90"
             style={stagger(120)}
           >
-            <div>
-              <span className="flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
-                <Users size={13} className="text-primary" />
-                Convidados <span className="text-primary">*</span>
-              </span>
-              <div
-                className="grid grid-cols-5 gap-1.5 rounded-xl border border-border bg-background/80 p-1.5"
-                role="radiogroup"
-                aria-label="Quantidade de convidados"
-              >
-                {[1, 2, 3, 4, 5].map((n) => {
-                  const active = data.guests === n;
-                  return (
-                    <button
-                      key={n}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => update("guests", n)}
-                      className={cn(
-                        "rounded-lg py-2 text-sm font-medium transition-all",
-                        active
-                          ? "bg-primary text-primary-foreground shadow-soft"
-                          : "text-foreground/75 hover:bg-blush/70 hover:text-foreground",
-                      )}
-                    >
-                      {n}
-                    </button>
-                  );
-                })}
-              </div>
+            <span>Para combinarmos qualquer detalhe até lá, meu telefone é </span>
+            <input
+              required
+              type="tel"
+              minLength={8}
+              maxLength={30}
+              aria-label="Telefone ou WhatsApp"
+              value={data.phone}
+              onChange={(e) => update("phone", e.target.value)}
+              placeholder="(00) 00000-0000 *"
+              className={cn(inlineInputCls, "w-44 sm:w-48")}
+            />
+            <span> e meu e-mail é </span>
+            <input
+              type="email"
+              maxLength={254}
+              aria-label="E-mail (opcional)"
+              value={data.email}
+              onChange={(e) => update("email", e.target.value)}
+              placeholder="voce@email.com (opcional)"
+              className={cn(inlineInputCls, "w-56 sm:w-64")}
+            />
+            <span>.</span>
+          </div>
+
+          {/* P.S. Lined stationery note */}
+          <div className="animate-field-rise space-y-3" style={stagger(160)}>
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold font-medium">
+              <Feather size={13} className="text-primary" />
+              <span>P.S. · Bilhete para os noivos</span>
             </div>
 
-            <Field label="Restrições alimentares">
-              <input
-                value={data.diet}
-                maxLength={500}
-                onChange={(e) => update("diet", e.target.value)}
-                className={inputCls}
-                placeholder="Vegetariano, alergias..."
-              />
-            </Field>
-          </div>
-
-          <div className="animate-field-rise" style={stagger(160)}>
-            <Field label="Mensagem para os noivos">
-              <textarea
-                rows={4}
-                value={data.message}
-                maxLength={2000}
-                onChange={(e) => {
-                  update("message", e.target.value);
-                  if (!e.target.value.trim()) update("publishMessage", false);
-                }}
-                className={`${inputCls} resize-none`}
-                placeholder="Deixe um recadinho carinhoso..."
-              />
-            </Field>
-          </div>
-
-          <label
-            style={stagger(200)}
-            className={cn(
-              "animate-field-rise flex items-start gap-3 rounded-xl border border-border bg-champagne/45 px-4 py-3 text-sm leading-relaxed transition",
-              data.message.trim()
-                ? "cursor-pointer text-foreground/85 hover:border-primary/40"
-                : "cursor-not-allowed text-muted-foreground/60",
-            )}
-          >
-            <input
-              type="checkbox"
-              checked={data.publishMessage}
-              disabled={!data.message.trim()}
-              onChange={(e) => update("publishMessage", e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+            <textarea
+              rows={3}
+              value={data.message}
+              maxLength={2000}
+              aria-label="Mensagem para os noivos"
+              onChange={(e) => {
+                update("message", e.target.value);
+                if (!e.target.value.trim()) update("publishMessage", false);
+              }}
+              placeholder="Escreva aqui um recado, desejo ou conselho para guardarmos..."
+              className="w-full resize-none rounded-xl border border-gold/25 bg-[linear-gradient(transparent_calc(1.95rem_-_1px),oklch(0.72_0.13_78_/_0.18)_calc(1.95rem))] bg-[length:100%_1.95rem] px-4 py-1 text-base leading-[1.95rem] text-foreground placeholder:text-muted-foreground/55 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition"
             />
-            Autorizo que meu nome e minha mensagem apareçam no mural público do site.
-          </label>
 
-          <button
-            type="submit"
-            style={stagger(230)}
-            className="animate-field-rise btn-luminous mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-4 text-sm font-medium shadow-soft hover:scale-[1.01] active:scale-[0.99] transition"
+            <label
+              className={cn(
+                "flex items-start gap-3 rounded-xl border border-gold/25 bg-champagne/45 px-4 py-2.5 text-sm leading-relaxed transition",
+                data.message.trim()
+                  ? "cursor-pointer text-foreground/85 hover:border-primary/40"
+                  : "cursor-not-allowed text-muted-foreground/60",
+              )}
+            >
+              <input
+                type="checkbox"
+                checked={data.publishMessage}
+                disabled={!data.message.trim()}
+                onChange={(e) => update("publishMessage", e.target.checked)}
+                className="mt-1 h-4 w-4 shrink-0 accent-primary"
+              />
+              Autorizo que meu nome e este bilhete apareçam no mural público do site.
+            </label>
+          </div>
+
+          {/* Live handwritten signature + Fold & Seal CTA */}
+          <div
+            className="animate-field-rise pt-3 border-t border-gold/20 flex flex-col sm:flex-row sm:items-end justify-between gap-5"
+            style={stagger(200)}
           >
-            <Mail size={15} />
-            Fechar carta e revisar envio
-          </button>
+            <div className="text-left sm:text-left">
+              <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">
+                Com carinho,
+              </p>
+              <p
+                className={cn(
+                  "mt-1 font-display italic text-2xl sm:text-3xl transition-colors",
+                  signatureName ? "text-primary" : "text-muted-foreground/45",
+                )}
+              >
+                {signatureName || "Sua assinatura"}
+              </p>
+            </div>
+
+            <button
+              type="submit"
+              className="btn-luminous inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-4 text-sm font-medium shadow-soft hover:scale-[1.02] active:scale-[0.99] transition shrink-0"
+            >
+              <Mail size={15} />
+              Dobrar e selar resposta
+            </button>
+          </div>
         </form>
       </div>
     </div>
   );
 }
 
-function SentCard({ guestName, onReset }: { guestName: string; onReset: () => void }) {
+function SentCard({ data, onReset }: { data: RSVPData; onReset: () => void }) {
+  const firstName = data.fullName.trim().split(" ")[0] || "convidado";
+
   return (
-    <div className="relative rounded-[2rem] bg-card border border-border/90 shadow-elegant p-2.5 sm:p-3.5 animate-sent-bloom">
-      <div className="relative rounded-[1.5rem] border border-gold/25 bg-card p-6 sm:p-8 md:p-10 overflow-hidden">
+    <div className="relative rounded-[2rem] bg-card border border-gold/30 shadow-elegant p-2.5 sm:p-3.5 animate-sent-bloom">
+      <div className="relative rounded-[1.5rem] border border-gold/25 bg-card p-6 sm:p-9 md:p-11 overflow-hidden">
         <SunMotes tone="sun" className="opacity-45" />
-        <div className="relative text-center py-10">
+        <div className="relative text-center py-6">
           <div className="relative inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-5 ring-4 ring-blush">
             <span
               aria-hidden="true"
@@ -776,42 +818,34 @@ function SentCard({ guestName, onReset }: { guestName: string; onReset: () => vo
             />
             <Check size={28} />
           </div>
-          <h3 className="font-display text-2xl md:text-3xl">Sua carta foi enviada!</h3>
-          <p className="mt-3 text-muted-foreground max-w-md mx-auto">
-            Que alegria contar com você, {guestName.trim().split(" ")[0] || "convidado"}. Nos
-            encontramos em {wedding.dateFriendly} para celebrar esse dia lindo.
+          <h3 className="font-display text-2xl md:text-3xl">Sua carta chegou até nós!</h3>
+          <p className="mt-3 text-muted-foreground max-w-md mx-auto leading-relaxed">
+            Que alegria contar com você, {firstName}. Nos encontramos em {wedding.dateFriendly} para
+            celebrar esse dia lindo.
           </p>
-          <button
-            type="button"
-            onClick={onReset}
-            className="mt-7 text-sm font-medium text-primary hover:underline"
-          >
-            Enviar nova confirmação
-          </button>
+
+          {/* Keepsake summary stamp */}
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/35 bg-champagne/65 px-5 py-2 text-xs font-medium text-foreground/85">
+            <span>{data.fullName.trim() || firstName}</span>
+            <span className="h-1 w-1 rounded-full bg-primary" aria-hidden="true" />
+            <span>
+              {data.guests} {data.guests === 1 ? "convidado" : "convidados"}
+            </span>
+            <span className="h-1 w-1 rounded-full bg-primary" aria-hidden="true" />
+            <span>{wedding.dateShort}</span>
+          </div>
+
+          <div className="mt-7">
+            <button
+              type="button"
+              onClick={onReset}
+              className="text-sm font-medium text-primary hover:underline"
+            >
+              Enviar nova confirmação
+            </button>
+          </div>
         </div>
       </div>
     </div>
-  );
-}
-
-const inputCls =
-  "w-full rounded-xl border border-border bg-background/85 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/35 focus:border-primary focus:bg-background transition";
-
-function Field({
-  label,
-  required,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="block">
-      <span className="block text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">
-        {label} {required && <span className="text-primary">*</span>}
-      </span>
-      {children}
-    </label>
   );
 }
