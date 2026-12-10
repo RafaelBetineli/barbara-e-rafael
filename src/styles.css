@@ -283,10 +283,152 @@
 @keyframes envelope-float {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -6px, 0) rotate(0.35deg);
+  }
+}
+
+@keyframes envelope-settle {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 22px, 0) scale(0.97);
+  }
+}
+
+@keyframes envelope-cushion {
+  0%,
+  58%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  72% {
+    transform: translate3d(0, 5px, 0) scale(0.99);
+  }
+  86% {
+    transform: translate3d(0, -1px, 0) scale(1.005);
+  }
+}
+
+@keyframes seal-unseal {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.14) translateY(-2px) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.65) translateY(-18px) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes seal-stamp {
+  0% {
+    transform: scale(1.48) translateY(-14px) rotate(-6deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.91) translateY(2px) rotate(2deg);
+    opacity: 1;
+  }
+  78% {
+    transform: scale(1.05) translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes seal-burst {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes letter-emerge {
+  0% {
+    transform: translate3d(0, 14%, 0) scale(0.92) rotate(-1.5deg);
+    opacity: 0.85;
+  }
+  65% {
+    transform: translate3d(0, -47%, 0) scale(1.03) rotate(0.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -42%, 0) scale(1.02) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes letter-insert {
+  0% {
+    transform: translate3d(0, -42%, 0) scale(1.02) rotate(0deg);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(0, 10%, 0) scale(0.93) rotate(-1deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, 16%, 0) scale(0.91) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+@keyframes letter-unfold {
+  0% {
+    transform: perspective(1200px) translate3d(0, 24px, 0) scale(0.94) rotateX(-7deg);
+    opacity: 0.25;
+  }
+  100% {
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes letter-tuck {
+  0% {
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1200px) translate3d(0, 28px, 0) scale(0.93) rotateX(6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes field-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sent-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
   }
 }
 
@@ -295,12 +437,12 @@
     transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
     opacity: 1;
   }
-  35% {
-    transform: translate3d(0, 8px, 0) scale(0.96) rotate(-1.5deg);
+  24% {
+    transform: translate3d(-10px, 10px, 0) scale(0.96) rotate(-3deg);
     opacity: 1;
   }
   100% {
-    transform: translate3d(90px, -90px, 0) scale(0.76) rotate(8deg);
+    transform: translate3d(120px, -110px, 0) scale(0.72) rotate(10deg);
     opacity: 0;
   }
 }
@@ -340,8 +482,56 @@
   animation: envelope-float 4.8s ease-in-out infinite;
 }
 
+.animate-envelope-settle {
+  animation: envelope-settle 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-envelope-cushion {
+  animation: envelope-cushion 0.86s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-seal-unseal {
+  animation: seal-unseal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-seal-stamp {
+  animation: seal-stamp 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) 0.52s both;
+}
+
+.animate-seal-burst {
+  animation: seal-burst 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-seal-burst-delayed {
+  animation: seal-burst 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+.animate-letter-emerge {
+  animation: letter-emerge 0.58s cubic-bezier(0.22, 1.12, 0.36, 1) 0.3s both;
+}
+
+.animate-letter-insert {
+  animation: letter-insert 0.44s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-letter-unfold {
+  animation: letter-unfold 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-letter-tuck {
+  animation: letter-tuck 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-field-rise {
+  animation: field-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--field-delay, 0ms) both;
+}
+
+.animate-sent-bloom {
+  animation: sent-bloom 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .animate-envelope-dispatch {
-  animation: envelope-dispatch 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: envelope-dispatch 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-seal-pulse {
@@ -385,6 +575,18 @@
   .animate-scroll-line,
   .animate-spin-slow,
   .animate-envelope-float,
+  .animate-envelope-settle,
+  .animate-envelope-cushion,
+  .animate-seal-unseal,
+  .animate-seal-stamp,
+  .animate-seal-burst,
+  .animate-seal-burst-delayed,
+  .animate-letter-emerge,
+  .animate-letter-insert,
+  .animate-letter-unfold,
+  .animate-letter-tuck,
+  .animate-field-rise,
+  .animate-sent-bloom,
   .animate-envelope-dispatch,
   .animate-seal-pulse {
     animation: none !important;
