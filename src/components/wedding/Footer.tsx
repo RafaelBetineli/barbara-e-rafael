@@ -86,8 +86,8 @@ export function Footer() {
         <div className="mt-14 pt-6 border-t border-background/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-background/55">
           <p>© 2028 Bárbara &amp; Rafael. Todos os direitos reservados.</p>
           <p className="inline-flex items-center gap-1.5">
-            Feito com <Heart size={11} className="text-primary fill-primary" /> para o nosso grande
-            dia
+            Feito com <Heart size={11} className="text-primary fill-primary" /> para celebrar
+            Bárbara &amp; Rafael
           </p>
           <a
             href="#top"

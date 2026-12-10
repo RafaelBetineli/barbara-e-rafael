@@ -10,9 +10,9 @@ export function ReceptionSection() {
     <section id="recepcao" className="py-24 md:py-32 bg-secondary">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionTitle
-          eyebrow="Recepção"
-          title="Para celebrar até o último brinde"
-          subtitle="Tudo preparado com carinho para que você aproveite cada momento."
+          eyebrow="Depois do Sim"
+          title="Música, brindes e pista aberta"
+          subtitle="Alguns detalhes práticos para você chegar tranquilo e aproveitar a festa do começo ao fim."
         />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">

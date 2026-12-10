@@ -8,9 +8,10 @@ export const wedding = {
   city: "Mairiporã - São Paulo",
   email: [] as string[],
   instagram: [] as { label: string; href: string }[],
-  tagline: "Convidamos você para celebrar conosco o nosso casamento.",
+  tagline:
+    "Um fim de tarde de verão para celebrar o nosso sim, cercados de carinho e boas risadas.",
   rsvpDeadline: "",
-  footerQuote: "Nos vemos no grande dia",
+  footerQuote: "Contando os dias para brindar com você",
 };
 
 type StoryItem = { date: string; title: string; text: string };

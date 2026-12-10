@@ -11,7 +11,11 @@ export function FAQAccordion() {
   return (
     <section id="faq" className="py-24 md:py-32 bg-background">
       <div className="mx-auto max-w-3xl px-5 md:px-8">
-        <SectionTitle eyebrow="Perguntas Frequentes" title="Tudo que você precisa saber" />
+        <SectionTitle
+          eyebrow="Dúvidas Comuns"
+          title="Para organizar sua vinda"
+          subtitle="Respostas rápidas sobre o dia, o local e a confirmação."
+        />
 
         <Reveal>
           <ul className="space-y-3.5">

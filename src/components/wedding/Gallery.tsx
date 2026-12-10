@@ -70,9 +70,9 @@ export function Gallery() {
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionTitle
-          eyebrow="Galeria"
-          title="Momentos que guardamos com carinho"
-          subtitle="Um pequeno álbum dos nossos dias."
+          eyebrow="Nosso Ensaio"
+          title="Retratos entre girassóis e sorrisos"
+          subtitle="Um pouco da nossa sintonia, da nossa leveza e da alegria que queremos dividir com você."
         />
 
         <Reveal>

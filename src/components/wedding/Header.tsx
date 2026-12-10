@@ -12,7 +12,7 @@ const NAV = [
   ...(reception.length > 0 ? [{ href: "#recepcao", label: "Recepção" }] : []),
   ...(galleryImages.length > 0 ? [{ href: "#galeria", label: "Galeria" }] : []),
   ...(gifts.length > 0 ? [{ href: "#presentes", label: "Presentes" }] : []),
-  { href: "#faq", label: "FAQ" },
+  { href: "#faq", label: "Dúvidas" },
 ];
 
 export function Header() {

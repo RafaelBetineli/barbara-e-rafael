@@ -50,9 +50,9 @@ export function CeremonySection() {
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionTitle
-          eyebrow="Cerimônia"
-          title="O momento mais aguardado"
-          subtitle="Será uma honra ter você ao nosso lado neste instante tão especial."
+          eyebrow="Onde Diremos Sim"
+          title="Cerimônia ao pôr do sol"
+          subtitle="Em meio ao verde de Mairiporã, vamos trocar votos no fim de tarde e começar nossa festa com o coração aberto."
         />
 
         <Reveal variant="scale">
@@ -92,7 +92,8 @@ export function CeremonySection() {
                 </div>
 
                 <p className="mt-5 max-w-lg text-base md:text-lg text-white/85 leading-relaxed">
-                  Uma celebração íntima e cheia de significado, na presença de quem mais amamos.
+                  Às 16h30, entre flores, natureza e a luz dourada de fevereiro, queremos viver esse
+                  instante olhando nos olhos de quem faz parte da nossa vida.
                 </p>
               </div>
 

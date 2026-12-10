@@ -13,9 +13,9 @@ export function GroomsmenSection() {
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionTitle
-          eyebrow="Pessoas Especiais"
-          title="Nossos Padrinhos"
-          subtitle="Com muito carinho, escolhemos pessoas especiais para estarem ao nosso lado neste momento tão importante da nossa história."
+          eyebrow="No Altar Conosco"
+          title="Quem caminha ao nosso lado"
+          subtitle="Amigos e família que iluminam nossos dias e vão testemunhar de pertinho esse novo capítulo."
         />
 
         {groomsmen.length === 0 ? (
@@ -40,7 +40,7 @@ export function GroomsmenSection() {
                 </div>
                 <p className="font-display text-2xl text-foreground">Implementação em andamento</p>
                 <p className="mt-2 text-xs uppercase tracking-[0.26em] text-muted-foreground">
-                  Em breve por aqui
+                  Em breve, cada rosto especial por aqui
                 </p>
               </div>
             </div>

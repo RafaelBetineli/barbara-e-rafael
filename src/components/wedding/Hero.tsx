@@ -45,7 +45,7 @@ export function Hero() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-[100svh] px-5 py-28 text-center text-white">
         <span className="divider-gold text-white/90">
           <span className="divider-gold-line" />
-          <span>Save the date</span>
+          <span>Reserve essa data</span>
           <span className="divider-gold-line" />
         </span>
 

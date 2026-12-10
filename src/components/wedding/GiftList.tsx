@@ -21,9 +21,9 @@ export function GiftList() {
     <section id="presentes" className="py-24 md:py-32 bg-gradient-romantic">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionTitle
-          eyebrow="Lista de Presentes"
-          title="Sua presença já é o nosso maior presente"
-          subtitle="Mas, se desejar nos presentear, preparamos duas opções com muito carinho."
+          eyebrow="Mimos & Carinho"
+          title="Para quem quiser nos presentear"
+          subtitle="Ter você comemorando com a gente já vale tudo. Se ainda assim quiser deixar um gesto de carinho, deixamos caminhos simples por aqui."
         />
 
         <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">

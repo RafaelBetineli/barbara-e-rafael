@@ -18,9 +18,9 @@ export function MessageWall() {
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <SectionTitle
-          eyebrow="Mural de Mensagens"
-          title="Palavras que ficarão para sempre"
-          subtitle="Mensagens carinhosas de quem celebra esta história com a gente."
+          eyebrow="Recados para Nós"
+          title="Carinho em forma de palavras"
+          subtitle="Um cantinho para guardar os desejos, conselhos e abraços escritos por quem torce por nós."
         />
 
         {query.isLoading ? (
@@ -46,11 +46,11 @@ export function MessageWall() {
                   <MessageCircleHeart className="h-7 w-7" />
                 </div>
                 <p className="mt-5 font-display text-2xl text-foreground">
-                  As mensagens aparecerão aqui
+                  O mural espera o primeiro recado
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
-                  Deixe a sua junto com a confirmação de presença para guardar esse carinho com a
-                  gente.
+                  Ao confirmar sua presença, marque a opção para publicar sua mensagem e inaugurar
+                  este espaço.
                 </p>
                 <a
                   href="#rsvp"

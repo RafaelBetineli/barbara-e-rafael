@@ -16,7 +16,11 @@ export function StoryTimeline() {
   return (
     <section id="historia" className="relative py-24 md:py-32 bg-gradient-romantic">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionTitle eyebrow="Nossa História" title="Os capítulos que nos trouxeram até aqui" />
+        <SectionTitle
+          eyebrow="Caminho até o Sim"
+          title="Como a nossa história ganhou cor"
+          subtitle="Cada encontro, viagem e risada que nos trouxe até este dia."
+        />
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 items-start">
           {/* Timeline */}
