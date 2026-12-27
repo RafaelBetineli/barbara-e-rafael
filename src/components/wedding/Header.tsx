@@ -74,12 +74,13 @@ export function Header() {
         className={cn(
           "mx-auto flex items-center justify-between transition-all duration-500",
           scrolled
-            ? "max-w-6xl h-14 md:h-16 px-5 md:px-7 rounded-full bg-background/85 backdrop-blur-xl border border-border/70 shadow-elegant"
-            : "max-w-7xl h-16 md:h-20 px-5 md:px-8 bg-transparent",
+            ? "max-w-6xl h-13 sm:h-14 md:h-16 px-3 sm:px-5 md:px-7 rounded-full bg-background/85 backdrop-blur-xl border border-border/70 shadow-elegant"
+            : "max-w-7xl h-16 md:h-20 px-4 sm:px-5 md:px-8 bg-transparent",
         )}
       >
         <a
           href="#top"
+          onClick={() => setOpen(false)}
           aria-label={`${wedding.couple.groom} & ${wedding.couple.bride} — voltar ao topo`}
           className="group relative inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
@@ -156,12 +157,14 @@ export function Header() {
         <button
           onClick={() => setOpen((v) => !v)}
           className={cn(
-            "lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors",
+            "lg:hidden inline-flex items-center justify-center size-11 sm:size-10 rounded-full border transition-colors",
             scrolled
               ? "border-border text-foreground bg-background/60"
               : "border-white/40 text-white bg-white/10 backdrop-blur-sm",
           )}
-          aria-label="Abrir menu"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -169,13 +172,15 @@ export function Header() {
 
       {/* Mobile menu */}
       <div
+        id="mobile-menu"
+        inert={!open}
         className={cn(
-          "lg:hidden overflow-hidden transition-[max-height,opacity,margin] duration-500 bg-background/95 backdrop-blur-xl border border-border/80 shadow-elegant",
+          "lg:hidden overflow-y-auto overscroll-contain transition-[max-height,opacity,margin] duration-500 bg-background/95 backdrop-blur-xl border border-border/80 shadow-elegant",
           scrolled ? "mx-1 mt-2 rounded-3xl" : "border-x-0",
-          open ? "max-h-[480px] opacity-100" : "max-h-0 opacity-0 border-transparent",
+          open ? "max-h-[calc(100dvh-5.5rem)] opacity-100" : "max-h-0 opacity-0 border-transparent",
         )}
       >
-        <nav className="flex flex-col px-6 py-6 gap-1">
+        <nav className="flex flex-col px-5 py-3 sm:px-6 sm:py-6 sm:gap-1">
           {NAV.map((n) => (
             <a
               key={n.href}

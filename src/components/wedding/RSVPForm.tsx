@@ -168,7 +168,7 @@ export function RSVPForm() {
   };
 
   return (
-    <section id="rsvp" className="relative py-24 md:py-32 bg-background overflow-x-clip">
+    <section id="rsvp" className="relative py-14 sm:py-24 md:py-32 bg-background overflow-x-clip">
       <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 h-80 w-[40rem] rounded-full bg-blush/50 blur-3xl" />
 
       <div className="relative mx-auto max-w-3xl px-5 md:px-8">
@@ -274,7 +274,7 @@ function EnvelopeStageView({
   };
 
   return (
-    <div className="relative mx-auto max-w-xl pt-10 pb-4">
+    <div className="relative mx-auto max-w-xl pt-3 pb-2 sm:pt-10 sm:pb-4">
       {/* Warm ambient aura & floating sunlit motes */}
       <div
         aria-hidden="true"
@@ -319,7 +319,7 @@ function EnvelopeStageView({
                 : undefined,
           }}
           className={cn(
-            "group relative mx-auto aspect-[1.48/1] w-full select-none rounded-[1.75rem] border border-gold/40 bg-gradient-to-br from-[#eddac4] via-[#f6e8d7] to-[#e9d4bc] shadow-elegant transition-all",
+            "group relative mx-auto aspect-[1.48/1] min-h-56 w-full select-none rounded-[1.75rem] border border-gold/40 bg-gradient-to-br from-[#eddac4] via-[#f6e8d7] to-[#e9d4bc] shadow-elegant transition-all",
             tilt.active ? "duration-150" : "duration-500",
             "[perspective:1400px]",
             canOpenByClick &&
@@ -425,11 +425,11 @@ function EnvelopeStageView({
               ) : (
                 <div
                   className={cn(
-                    "space-y-1.5 transition-all duration-300",
+                    "space-y-0.5 sm:space-y-1.5 transition-all duration-300",
                     showLetterSheet ? "opacity-35 translate-y-1" : "opacity-100 translate-y-0",
                   )}
                 >
-                  <p className="font-display text-lg sm:text-xl text-foreground">
+                  <p className="font-display text-base sm:text-xl text-foreground">
                     Para {wedding.couple.groom} &amp; {wedding.couple.bride}
                   </p>
                   <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-primary">
@@ -479,7 +479,7 @@ function EnvelopeStageView({
           <div
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute inset-x-6 top-5 sm:inset-x-10 sm:top-7 z-30 flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-gold font-medium transition-opacity duration-300",
+              "pointer-events-none absolute inset-x-6 top-5 sm:inset-x-10 sm:top-7 z-30 flex items-center justify-between text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.26em] text-gold font-medium transition-opacity duration-300",
               showLetterSheet ? "opacity-0" : "opacity-100",
             )}
           >
@@ -507,7 +507,7 @@ function EnvelopeStageView({
 
             <div
               className={cn(
-                "relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full border-2 border-amber-200/75 bg-gradient-to-br from-[#df7258] via-primary to-[#9e3322] text-white transition-transform duration-300",
+                "relative flex size-14 sm:size-20 items-center justify-center rounded-full border-2 border-amber-200/75 bg-gradient-to-br from-[#df7258] via-primary to-[#9e3322] text-white transition-transform duration-300",
                 isSealed &&
                   "animate-seal-pulse group-hover:scale-110 group-hover:-translate-y-1 group-hover:rotate-6",
                 isOpening && "animate-seal-unseal",
@@ -528,7 +528,7 @@ function EnvelopeStageView({
 
       {/* Confirmation prompt once the letter folds back into the envelope */}
       {isConfirming && (
-        <div className="mt-6 rounded-3xl border border-gold/30 bg-card p-6 sm:p-7 shadow-card text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="mt-6 rounded-3xl border border-gold/30 bg-card p-4 sm:p-7 shadow-card text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="inline-flex items-center gap-2 rounded-full bg-blush px-3.5 py-1 text-[11px] uppercase tracking-[0.22em] text-primary font-medium">
             <Mail size={13} />
             Carta dobrada e selada
@@ -604,11 +604,11 @@ function LetterCard({
   return (
     <div
       className={cn(
-        "relative rounded-[2rem] bg-gradient-to-b from-[#fffefb] via-[#fffcf6] to-[#faf2e6] border border-gold/35 shadow-elegant p-2.5 sm:p-4",
+        "relative rounded-[2rem] bg-gradient-to-b from-[#fffefb] via-[#fffcf6] to-[#faf2e6] border border-gold/35 shadow-elegant p-1.5 sm:p-4",
         isClosing ? "animate-letter-tuck pointer-events-none" : "animate-letter-unfold",
       )}
     >
-      <div className="relative rounded-[1.5rem] border border-gold/25 bg-[#fffdf9]/90 p-6 sm:p-9 md:p-11 overflow-hidden">
+      <div className="relative rounded-[1.5rem] border border-gold/25 bg-[#fffdf9]/90 px-4 py-5 sm:p-9 md:p-11 overflow-hidden">
         {/* Soft stationery corner glows + subtle monogram watermark */}
         <div className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/8 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-sun/14 blur-3xl" />
@@ -619,19 +619,19 @@ function LetterCard({
           className="pointer-events-none absolute right-6 top-16 h-24 w-24 object-contain opacity-[0.045] select-none"
         />
 
-        <form onSubmit={onSubmit} className="relative space-y-6">
+        <form onSubmit={onSubmit} className="relative space-y-4 sm:space-y-6">
           {/* Stationery letterhead bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gold/25 animate-field-rise">
+          <div className="flex flex-wrap items-center justify-between gap-1 sm:gap-3 pb-2 sm:pb-4 border-b border-gold/25 animate-field-rise">
             <div className="flex items-center gap-2.5">
-              <BotanicalCrest className="h-3.5 w-7 opacity-85" />
-              <span className="text-[11px] uppercase tracking-[0.26em] text-gold font-medium">
+              <BotanicalCrest className="hidden sm:block h-3.5 w-7 opacity-85" />
+              <span className="text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.26em] text-gold font-medium">
                 Carta-Resposta · {wedding.dateShort}
               </span>
             </div>
             <button
               type="button"
               onClick={onCollapse}
-              className="text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
+              className="min-h-10 sm:min-h-0 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
             >
               Fechar envelope
             </button>
@@ -642,7 +642,7 @@ function LetterCard({
             className="flex flex-wrap items-baseline justify-between gap-2 animate-field-rise"
             style={stagger(40)}
           >
-            <p className="font-display italic text-2xl sm:text-3xl text-foreground">
+            <p className="font-display italic text-xl sm:text-3xl text-foreground text-balance">
               Queridos {wedding.couple.groom} &amp; {wedding.couple.bride},
             </p>
             <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -652,11 +652,11 @@ function LetterCard({
 
           {/* Paragraph 1: Name + Guest count inline in the letter prose */}
           <div
-            className="animate-field-rise text-base sm:text-[17px] leading-[2.3] text-foreground/90"
+            className="animate-field-rise text-base sm:text-[17px] leading-[1.9] sm:leading-[2.3] text-foreground/90"
             style={stagger(80)}
           >
             <span>Eu, </span>
-            <span className="relative inline-flex items-baseline max-w-full">
+            <span className="relative inline-flex items-baseline max-w-[calc(100%-2rem)] sm:max-w-full">
               <input
                 required
                 minLength={2}
@@ -684,7 +684,7 @@ function LetterCard({
                     aria-checked={active}
                     onClick={() => update("guests", n)}
                     className={cn(
-                      "h-7 w-7 rounded-full text-xs font-semibold transition-all",
+                      "size-10 sm:size-7 rounded-full text-sm sm:text-xs font-semibold transition-all",
                       active
                         ? "bg-primary text-primary-foreground shadow-soft scale-105"
                         : "text-foreground/75 hover:bg-blush hover:text-foreground",
@@ -703,7 +703,7 @@ function LetterCard({
 
           {/* Paragraph 2: Phone & optional email inline */}
           <div
-            className="animate-field-rise text-base sm:text-[17px] leading-[2.3] text-foreground/90"
+            className="animate-field-rise text-base sm:text-[17px] leading-[1.9] sm:leading-[2.3] text-foreground/90"
             style={stagger(120)}
           >
             <span>Para combinarmos qualquer detalhe até lá, meu telefone é </span>
@@ -733,7 +733,7 @@ function LetterCard({
 
           {/* P.S. Lined stationery note */}
           <div className="animate-field-rise space-y-3" style={stagger(160)}>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold font-medium">
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.22em] text-gold font-medium">
               <Feather size={13} className="text-primary" />
               <span>P.S. · Bilhete para os noivos</span>
             </div>
@@ -781,7 +781,7 @@ function LetterCard({
               </p>
               <p
                 className={cn(
-                  "mt-1 font-display italic text-2xl sm:text-3xl transition-colors",
+                  "mt-1 wrap-anywhere font-display italic text-xl sm:text-3xl transition-colors",
                   signatureName ? "text-primary" : "text-muted-foreground/45",
                 )}
               >
@@ -791,7 +791,7 @@ function LetterCard({
 
             <button
               type="submit"
-              className="btn-luminous inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-7 py-4 text-sm font-medium shadow-soft hover:scale-[1.02] active:scale-[0.99] transition shrink-0"
+              className="btn-luminous inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 sm:px-7 sm:py-4 text-sm font-medium shadow-soft hover:scale-[1.02] active:scale-[0.99] transition shrink-0"
             >
               <Mail size={15} />
               Dobrar e selar resposta
@@ -808,7 +808,7 @@ function SentCard({ data, onReset }: { data: RSVPData; onReset: () => void }) {
 
   return (
     <div className="relative rounded-[2rem] bg-card border border-gold/30 shadow-elegant p-2.5 sm:p-3.5 animate-sent-bloom">
-      <div className="relative rounded-[1.5rem] border border-gold/25 bg-card p-6 sm:p-9 md:p-11 overflow-hidden">
+      <div className="relative rounded-[1.5rem] border border-gold/25 bg-card px-4 py-5 sm:p-9 md:p-11 overflow-hidden">
         <SunMotes tone="sun" className="opacity-45" />
         <div className="relative text-center py-6">
           <div className="relative inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-5 ring-4 ring-blush">

@@ -64,7 +64,7 @@ export function Gallery() {
   return (
     <section
       id="galeria"
-      className="relative py-24 md:py-32 bg-gradient-to-b from-background via-champagne/35 to-background overflow-hidden"
+      className="relative py-14 sm:py-24 md:py-32 bg-gradient-to-b from-background via-champagne/35 to-background overflow-hidden"
     >
       <div className="pointer-events-none absolute -bottom-24 left-[-8%] h-80 w-80 rounded-full bg-blush/55 blur-3xl" />
 
@@ -78,16 +78,18 @@ export function Gallery() {
         <Reveal>
           <div
             className="relative"
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
+            onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+            onPointerLeave={() => setHovered(false)}
             onTouchStart={() => setHovered(true)}
+            onTouchEnd={() => setHovered(false)}
+            onTouchCancel={() => setHovered(false)}
           >
-            <div className="overflow-hidden py-4" ref={emblaRef}>
+            <div className="overflow-hidden py-1 sm:py-4" ref={emblaRef}>
               <div className="flex -ml-3 md:-ml-5">
                 {IMAGES.map((src, i) => (
                   <div
                     key={src}
-                    className="pl-3 md:pl-5 shrink-0 grow-0 basis-[86%] sm:basis-1/2 lg:basis-1/3"
+                    className="pl-3 md:pl-5 shrink-0 grow-0 basis-[83%] sm:basis-1/2 lg:basis-1/3"
                   >
                     <GalleryCard
                       src={src}
@@ -104,7 +106,7 @@ export function Gallery() {
               type="button"
               onClick={() => embla?.scrollPrev()}
               aria-label="Foto anterior"
-              className="absolute left-2 md:-left-5 top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground/75 hover:text-primary hover:scale-105 shadow-elegant flex items-center justify-center transition"
+              className="absolute -left-2 sm:left-2 md:-left-5 top-[calc(50%-1.625rem)] sm:top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground/75 hover:text-primary hover:scale-105 shadow-elegant flex items-center justify-center transition"
             >
               <ChevronLeft size={20} />
             </button>
@@ -112,25 +114,32 @@ export function Gallery() {
               type="button"
               onClick={() => embla?.scrollNext()}
               aria-label="Próxima foto"
-              className="absolute right-2 md:-right-5 top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground/75 hover:text-primary hover:scale-105 shadow-elegant flex items-center justify-center transition"
+              className="absolute -right-2 sm:right-2 md:-right-5 top-[calc(50%-1.625rem)] sm:top-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground/75 hover:text-primary hover:scale-105 shadow-elegant flex items-center justify-center transition"
             >
               <ChevronRight size={20} />
             </button>
 
             {snaps.length > 1 && (
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <div className="flex items-center gap-2">
+              <div className="mt-2 sm:mt-7 flex flex-wrap items-center justify-center gap-3">
+                <div className="flex items-center sm:gap-2">
                   {snaps.map((_, i) => (
                     <button
                       key={i}
                       type="button"
                       onClick={() => embla?.scrollTo(i)}
                       aria-label={`Ir para o slide ${i + 1}`}
-                      className={cn(
-                        "h-1.5 rounded-full transition-all duration-500",
-                        i === selected ? "w-7 bg-primary" : "w-1.5 bg-border hover:bg-gold/70",
-                      )}
-                    />
+                      aria-current={i === selected ? "true" : undefined}
+                      className="grid h-11 w-7 place-items-center sm:size-auto"
+                    >
+                      <span
+                        className={cn(
+                          "h-1.5 rounded-full transition-all duration-500",
+                          i === selected
+                            ? "w-5 sm:w-7 bg-primary"
+                            : "w-1.5 bg-border hover:bg-gold/70",
+                        )}
+                      />
+                    </button>
                   ))}
                 </div>
                 <button
@@ -139,7 +148,7 @@ export function Gallery() {
                   aria-label={
                     autoplay ? "Pausar apresentação automática" : "Retomar apresentação automática"
                   }
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+                  className="inline-flex min-h-10 sm:min-h-0 items-center gap-1.5 rounded-full border border-border/80 bg-card/80 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground hover:border-primary/40 hover:text-primary transition"
                 >
                   {autoplay ? <Pause size={11} /> : <Play size={11} />}
                   <span>{autoplay ? "Pausar" : "Girar"}</span>
@@ -162,7 +171,7 @@ export function Gallery() {
           />
 
           <div
-            className="absolute top-5 inset-x-5 flex items-center justify-between"
+            className="absolute z-10 top-4 inset-x-4 sm:top-5 sm:inset-x-5 flex items-center justify-between"
             onClick={(e) => e.stopPropagation()}
           >
             <span className="rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs tracking-[0.25em] text-white/85 tabular-nums">
@@ -171,7 +180,7 @@ export function Gallery() {
             <button
               type="button"
               onClick={() => setIdx(null)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/90 hover:bg-white/20 transition"
+              className="inline-flex size-11 sm:size-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white/90 hover:bg-white/20 transition"
               aria-label="Fechar"
             >
               <X size={20} />
@@ -194,7 +203,7 @@ export function Gallery() {
             key={idx}
             src={IMAGES[idx]}
             alt={`Foto ${idx + 1} de Bárbara e Rafael`}
-            className="relative max-h-[76vh] max-w-[88vw] object-contain rounded-2xl shadow-2xl ring-1 ring-white/15 animate-in fade-in zoom-in-95 duration-300"
+            className="relative max-h-[min(76dvh,calc(100dvh-10rem))] max-w-[92vw] sm:max-w-[88vw] object-contain rounded-2xl shadow-2xl ring-1 ring-white/15 animate-in fade-in zoom-in-95 duration-300"
             onClick={(e) => e.stopPropagation()}
           />
 
@@ -212,7 +221,7 @@ export function Gallery() {
 
           {/* Thumbnail strip */}
           <div
-            className="mt-5 flex items-center gap-2 overflow-x-auto max-w-full px-2 py-1"
+            className="mt-4 sm:mt-5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full px-2 py-1"
             onClick={(e) => e.stopPropagation()}
           >
             {IMAGES.map((src, i) => (
@@ -222,7 +231,7 @@ export function Gallery() {
                 onClick={() => setIdx(i)}
                 aria-label={`Ver foto ${i + 1}`}
                 className={cn(
-                  "h-12 w-12 shrink-0 overflow-hidden rounded-xl border-2 transition-all",
+                  "size-11 sm:size-12 shrink-0 overflow-hidden rounded-xl border-2 transition-all",
                   i === idx
                     ? "border-sun scale-105 opacity-100"
                     : "border-transparent opacity-50 hover:opacity-85",
@@ -296,7 +305,7 @@ function GalleryCard({
           : undefined,
       }}
       className={cn(
-        "group relative block w-full overflow-hidden rounded-3xl border bg-blush aspect-[3/4] transition-all duration-500 will-change-transform",
+        "group relative block w-full overflow-hidden rounded-2xl sm:rounded-3xl border bg-blush aspect-[4/5] sm:aspect-[3/4] transition-all duration-500 will-change-transform",
         isActive
           ? "border-gold/45 shadow-elegant scale-100 opacity-100"
           : "border-border/70 shadow-card sm:scale-[0.94] sm:opacity-80 hover:opacity-100",
