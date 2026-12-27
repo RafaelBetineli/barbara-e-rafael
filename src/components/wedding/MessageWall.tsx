@@ -13,7 +13,7 @@ export function MessageWall() {
   const messages = query.data ?? [];
 
   return (
-    <section className="relative py-24 md:py-32 bg-gradient-blush overflow-hidden">
+    <section className="relative py-14 sm:py-24 md:py-32 bg-gradient-blush overflow-hidden">
       <div className="pointer-events-none absolute -top-24 right-[-8%] h-72 w-72 rounded-full bg-sun/15 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
@@ -26,26 +26,26 @@ export function MessageWall() {
         {query.isLoading ? (
           <MessageSkeleton />
         ) : query.isError ? (
-          <div className="rounded-3xl border border-border bg-card/75 backdrop-blur-sm px-6 py-10 text-center shadow-card">
+          <div className="rounded-3xl border border-border bg-card/75 backdrop-blur-sm px-4 py-6 sm:px-6 sm:py-10 text-center shadow-card">
             <p className="text-sm text-muted-foreground">
               Não foi possível carregar as mensagens agora.
             </p>
             <button
               type="button"
               onClick={() => void query.refetch()}
-              className="mt-3 text-sm font-medium text-primary hover:underline"
+              className="mt-2 min-h-11 sm:min-h-0 sm:mt-3 text-sm font-medium text-primary hover:underline"
             >
               Tentar novamente
             </button>
           </div>
         ) : messages.length === 0 ? (
           <Reveal variant="scale">
-            <div className="mx-auto max-w-xl rounded-[2rem] border border-border/80 bg-card/70 backdrop-blur-md p-3 shadow-card">
-              <div className="rounded-[1.5rem] border border-dashed border-gold/45 bg-background/60 px-6 py-12 text-center">
-                <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blush text-primary shadow-card">
-                  <MessageCircleHeart className="h-7 w-7" />
+            <div className="mx-auto max-w-xl rounded-[2rem] border border-border/80 bg-card/70 backdrop-blur-md p-2 sm:p-3 shadow-card">
+              <div className="rounded-[1.5rem] border border-dashed border-gold/45 bg-background/60 px-4 py-6 sm:px-6 sm:py-12 text-center">
+                <div className="mx-auto inline-flex size-11 sm:size-14 items-center justify-center rounded-2xl bg-blush text-primary shadow-card">
+                  <MessageCircleHeart className="size-5 sm:size-7" />
                 </div>
-                <p className="mt-5 font-display text-2xl text-foreground">
+                <p className="mt-3 sm:mt-5 font-display text-xl sm:text-2xl text-balance text-foreground">
                   O mural espera o primeiro recado
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
@@ -54,7 +54,7 @@ export function MessageWall() {
                 </p>
                 <a
                   href="#rsvp"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+                  className="mt-4 sm:mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-5 py-2.5 text-sm font-medium text-primary hover:bg-primary hover:text-primary-foreground transition-all"
                 >
                   <PenLine size={14} />
                   Escrever recado
@@ -66,7 +66,7 @@ export function MessageWall() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {messages.map((item, index) => (
               <Reveal key={item.id} delay={(index % 3) * 80}>
-                <article className="group h-full flex flex-col justify-between rounded-3xl bg-card/85 backdrop-blur-md border border-border p-7 shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all duration-500">
+                <article className="group h-full flex flex-col justify-between rounded-3xl bg-card/85 backdrop-blur-md border border-border p-5 sm:p-7 wrap-anywhere shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all duration-500">
                   <div>
                     <Quote
                       className="text-primary/35 mb-3 transition-transform duration-500 group-hover:scale-110"

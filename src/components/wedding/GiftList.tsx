@@ -18,7 +18,7 @@ const ICONS: Record<string, LucideIcon> = { Gift, QrCode };
 
 export function GiftList() {
   return (
-    <section id="presentes" className="py-24 md:py-32 bg-gradient-romantic">
+    <section id="presentes" className="py-14 sm:py-24 md:py-32 bg-gradient-romantic">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionTitle
           eyebrow="Mimos & Carinho"
@@ -26,18 +26,18 @@ export function GiftList() {
           subtitle="Ter você comemorando com a gente já vale tudo. Se ainda assim quiser deixar um gesto de carinho, deixamos caminhos simples por aqui."
         />
 
-        <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+        <div className="mx-auto grid max-w-3xl gap-4 sm:gap-5 sm:grid-cols-2">
           {gifts.map((g, i) => {
             const Icon = ICONS[g.icon] ?? Gift;
             return (
               <Reveal key={g.title} delay={i * 80}>
-                <div className="relative h-full flex flex-col rounded-2xl bg-card border border-border p-7 shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all duration-500">
+                <div className="relative h-full flex flex-col rounded-2xl bg-card border border-border p-5 sm:p-7 shadow-card hover:shadow-elegant hover:-translate-y-1 transition-all duration-500">
                   {"tag" in g && g.tag && (
                     <span className="absolute -top-2.5 right-5 text-[10px] tracking-[0.2em] uppercase bg-primary text-primary-foreground px-3 py-1 rounded-full">
                       {g.tag}
                     </span>
                   )}
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blush text-primary mb-5">
+                  <div className="inline-flex items-center justify-center size-10 sm:size-12 rounded-xl bg-blush text-primary mb-3 sm:mb-5">
                     <Icon size={20} />
                   </div>
                   <h3 className="font-display text-xl text-foreground">{g.title}</h3>
@@ -49,7 +49,7 @@ export function GiftList() {
                       href={g.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-primary hover:gap-2.5 transition-all"
+                      className="mt-3 min-h-11 sm:min-h-0 sm:mt-6 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-primary hover:gap-2.5 transition-all"
                     >
                       {g.cta}
                       <ExternalLink size={13} />
@@ -58,7 +58,7 @@ export function GiftList() {
                     <PixDialog>
                       <button
                         type="button"
-                        className="mt-6 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-primary hover:gap-2.5 transition-all"
+                        className="mt-3 min-h-11 sm:min-h-0 sm:mt-6 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-primary hover:gap-2.5 transition-all"
                       >
                         {g.cta}
                         <QrCode size={13} />
@@ -107,7 +107,7 @@ function PixDialog({ children }: { children: React.ReactNode }) {
   return (
     <Dialog onOpenChange={(open) => !open && setFeedback(null)}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-h-[92vh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-3xl border-border bg-card p-6 shadow-elegant sm:p-8">
+      <DialogContent className="max-h-[92dvh] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-3xl border-border bg-card p-4 shadow-elegant sm:p-8">
         <DialogHeader className="text-center">
           <DialogTitle className="font-display text-2xl">Presenteie via Pix</DialogTitle>
           <DialogDescription className="leading-relaxed">
@@ -115,7 +115,7 @@ function PixDialog({ children }: { children: React.ReactNode }) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="mx-auto my-5 rounded-2xl border border-border bg-white p-3 shadow-card">
+        <div className="mx-auto my-2 sm:my-5 rounded-2xl border border-border bg-white p-3 shadow-card">
           <QRCodeSVG value={pixCopyPaste} size={208} level="M" marginSize={1} title="QR Code Pix" />
         </div>
 
@@ -128,7 +128,7 @@ function PixDialog({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => void handleCopy(pix.key, "key")}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-primary transition hover:bg-primary/5"
+              className="inline-flex size-11 sm:size-9 shrink-0 items-center justify-center rounded-full border border-border text-primary transition hover:bg-primary/5"
               aria-label="Copiar chave Pix"
             >
               {feedback === "key" ? <Check size={16} /> : <Copy size={16} />}
