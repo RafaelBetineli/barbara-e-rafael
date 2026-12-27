@@ -52,7 +52,7 @@ export function CeremonySection() {
         <SectionTitle
           eyebrow="Onde Diremos Sim"
           title="Cerimônia ao pôr do sol"
-          subtitle="Em meio ao verde de Mairiporã, vamos trocar votos no fim de tarde e começar nossa festa com o coração aberto."
+          subtitle="Em meio ao verde da Serra, trocaremos os nossos votos e celebraremos o nosso amor"
         />
 
         <Reveal variant="scale">
@@ -92,7 +92,7 @@ export function CeremonySection() {
                 </div>
 
                 <p className="mt-5 max-w-lg text-base md:text-lg text-white/85 leading-relaxed">
-                  Às 16h30, entre flores, natureza e a luz dourada de fevereiro, queremos viver esse
+                  Às 15h30, entre flores, natureza e a luz dourada de fevereiro, queremos viver esse
                   instante olhando nos olhos de quem faz parte da nossa vida.
                 </p>
               </div>

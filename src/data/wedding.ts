@@ -9,7 +9,7 @@ export const wedding = {
   email: [] as string[],
   instagram: [] as { label: string; href: string }[],
   tagline:
-    "Um fim de tarde de verão para celebrar o nosso sim, cercados de carinho e boas risadas.",
+    "O fim de uma tarde de verão e o início de uma vida inteira juntos!",
   rsvpDeadline: "",
   footerQuote: "Contando os dias para brindar com você",
 };
@@ -20,7 +20,7 @@ export const story: StoryItem[] = [];
 
 export const ceremony = {
   venue: "Villa Vezzane",
-  time: "16h30 · sexta-feira",
+  time: "15h30 · sexta-feira",
   address: "",
   fullAddress: "Villa Vezzane, Mairiporã - SP",
 };

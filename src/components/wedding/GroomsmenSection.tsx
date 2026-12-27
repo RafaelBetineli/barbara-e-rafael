@@ -14,8 +14,8 @@ export function GroomsmenSection() {
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <SectionTitle
           eyebrow="No Altar Conosco"
-          title="Quem caminha ao nosso lado"
-          subtitle="Amigos e família que iluminam nossos dias e vão testemunhar de pertinho esse novo capítulo."
+          title="Quem escolhemos para caminhar ao nosso lado"
+          subtitle="Familiares e amigos que iluminam nossas vidas e serão testemunhas do nosso SIM!"
         />
 
         {groomsmen.length === 0 ? (
