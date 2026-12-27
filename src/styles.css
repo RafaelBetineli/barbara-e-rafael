@@ -2,6 +2,9 @@
 @source "../src";
 @import "tw-animate-css";
 
+/* A landscape phone still needs the compact hero. */
+@custom-variant hero-wide (@media (width >= 40rem) and (height >= 32rem));
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -98,6 +101,9 @@
   }
   html {
     scroll-behavior: smooth;
+    @media (width < 40rem) {
+      scroll-padding-top: 4.5rem;
+    }
   }
   body {
     background-color: var(--color-background);
@@ -161,12 +167,20 @@
   color: var(--color-gold);
   font-size: 0.75rem;
   letter-spacing: 0.35em;
+  @media (width < 40rem) {
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    gap: 0.625rem;
+  }
   text-transform: uppercase;
 }
 
 @utility divider-gold-line {
   display: inline-block;
   width: 2.5rem;
+  @media (width < 40rem) {
+    width: 1.5rem;
+  }
   height: 1px;
   background-image: linear-gradient(90deg, var(--color-sun), var(--color-coral), var(--color-rose));
   position: relative;
@@ -461,8 +475,28 @@
   }
 }
 
-.animate-ken-burns {
-  animation: ken-burns 26s ease-in-out infinite;
+@media (width >= 40rem) and (height >= 32rem) {
+  .animate-ken-burns {
+    animation: ken-burns 26s ease-in-out infinite;
+  }
+}
+
+/* Keep the couple beside the invitation on short, landscape screens. */
+@media (orientation: landscape) and (height < 32rem) {
+  .hero-photo {
+    right: 44%;
+  }
+  .hero-shade {
+    background: linear-gradient(90deg, transparent 24%, var(--foreground) 56%);
+  }
+  .hero-content {
+    margin-left: 42%;
+    justify-content: center;
+    padding-block: 4rem 1rem;
+  }
+  .hero-content h1 {
+    font-size: clamp(1.875rem, 5.5vw, 2.5rem);
+  }
 }
 
 .animate-spin-slow {

@@ -35,33 +35,33 @@ export function Countdown({ variant = "light" }: CountdownProps) {
   const isLight = variant === "light";
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+    <div className="grid grid-cols-4 divide-x divide-current/25 hero-wide:divide-x-0 hero-wide:flex hero-wide:flex-wrap items-center justify-center hero-wide:gap-4">
       {items.map((i, idx) => (
-        <div key={i.l} className="flex items-center gap-2.5 sm:gap-4">
+        <div key={i.l} className="flex items-center justify-center hero-wide:gap-4">
           <div
             className={cn(
-              "relative overflow-hidden rounded-2xl backdrop-blur-xl border px-4 py-3.5 sm:px-6 sm:py-4 min-w-[74px] sm:min-w-[98px] text-center transition-all duration-300 hover:-translate-y-0.5",
+              "relative overflow-hidden hero-wide:rounded-2xl hero-wide:backdrop-blur-xl hero-wide:border hero-wide:px-6 hero-wide:py-4 hero-wide:min-w-[98px] text-center transition-all duration-300 hover:-translate-y-0.5",
               isLight
-                ? "bg-white/12 border-white/25 text-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.45)] hover:bg-white/18"
-                : "bg-white border-border text-foreground shadow-card",
+                ? "hero-wide:bg-white/12 hero-wide:border-white/25 text-white hero-wide:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.45)] hero-wide:hover:bg-white/18"
+                : "hero-wide:bg-white hero-wide:border-border text-foreground hero-wide:shadow-card",
             )}
           >
             {/* Subtle top glass sheen */}
             <div
               aria-hidden="true"
               className={cn(
-                "pointer-events-none absolute inset-x-3 top-0 h-px",
+                "pointer-events-none absolute hidden hero-wide:block inset-x-3 top-0 h-px",
                 isLight
                   ? "bg-gradient-to-r from-transparent via-white/55 to-transparent"
                   : "bg-gradient-to-r from-transparent via-gold/40 to-transparent",
               )}
             />
-            <div className="font-display text-2xl sm:text-4xl leading-none tabular-nums">
+            <div className="font-display text-2xl hero-wide:text-4xl leading-none tabular-nums">
               {String(i.v).padStart(2, "0")}
             </div>
             <div
               className={cn(
-                "mt-2 text-[10px] sm:text-xs uppercase tracking-[0.25em]",
+                "mt-1 hero-wide:mt-2 text-[10px] hero-wide:text-xs uppercase tracking-[0.15em] hero-wide:tracking-[0.25em]",
                 isLight ? "text-white/75" : "text-muted-foreground",
               )}
             >
@@ -72,7 +72,7 @@ export function Countdown({ variant = "light" }: CountdownProps) {
             <span
               aria-hidden="true"
               className={cn(
-                "hidden sm:inline-block h-1.5 w-1.5 rounded-full",
+                "hidden hero-wide:inline-block h-1.5 w-1.5 rounded-full",
                 isLight ? "bg-sun/70" : "bg-gold/50",
               )}
             />
