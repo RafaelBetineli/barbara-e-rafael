@@ -18,12 +18,6 @@ export default defineConfig({
   vite: {
     server: {
       allowedHosts: [".trycloudflare.com"],
-      proxy: {
-        "/__l5e": {
-          target: "https://barbara-e-rafael.lovable.app",
-          changeOrigin: true,
-        },
-      },
     },
   },
 });
