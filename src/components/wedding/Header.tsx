@@ -82,7 +82,7 @@ export function Header() {
           href="#top"
           onClick={() => setOpen(false)}
           aria-label={`${wedding.couple.groom} & ${wedding.couple.bride} — voltar ao topo`}
-          className="group relative inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+          className="group relative inline-flex size-11 shrink-0 items-center justify-center rounded-full md:size-14 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
         >
           {/* Ambient golden glow */}
           <span
@@ -106,32 +106,35 @@ export function Header() {
 
           <img
             src={monogramImage}
+            width={40}
+            height={34}
             alt={`Monograma ${wedding.initials}`}
             className={cn(
-              "relative z-10 object-contain select-none transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-115 group-hover:rotate-[7deg] group-active:scale-95",
+              "relative z-10 h-auto w-10 object-contain select-none transition-all duration-300 group-hover:scale-105 group-active:scale-95",
               scrolled
-                ? "h-10 w-10 md:h-11 md:w-11 drop-shadow-[0_2px_6px_rgba(90,45,25,0.18)]"
-                : "h-12 w-12 md:h-14 md:w-14 drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]",
+                ? "md:w-12 drop-shadow-[0_2px_6px_rgba(90,45,25,0.18)]"
+                : "md:w-14 drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)]",
             )}
           />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav
+          aria-label="Navegação principal"
+          className="hidden md:flex items-center gap-4 lg:gap-7"
+        >
           {NAV.map((n) => {
-            const isActive = activeHref === n.href;
+            const isActive = scrolled && activeHref === n.href;
             return (
               <a
                 key={n.href}
                 href={n.href}
                 className={cn(
                   "relative py-1 text-sm font-medium transition-colors",
-                  scrolled
-                    ? isActive
-                      ? "text-primary"
-                      : "text-foreground/75 hover:text-primary"
-                    : isActive
-                      ? "text-sun"
-                      : "text-white/85 hover:text-white",
+                  isActive
+                    ? "text-primary"
+                    : scrolled
+                      ? "text-foreground/75 hover:text-primary"
+                      : "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)] hover:text-sun",
                 )}
               >
                 {n.label}
@@ -149,7 +152,7 @@ export function Header() {
 
         <a
           href="#rsvp"
-          className="btn-luminous hidden lg:inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium shadow-soft hover:scale-[1.02] transition"
+          className="btn-luminous hidden md:inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium shadow-soft hover:scale-[1.02] transition"
         >
           Confirmar Presença
         </a>
@@ -157,16 +160,17 @@ export function Header() {
         <button
           onClick={() => setOpen((v) => !v)}
           className={cn(
-            "lg:hidden inline-flex items-center justify-center size-11 sm:size-10 rounded-full border transition-colors",
+            "md:hidden inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
             scrolled
               ? "border-border text-foreground bg-background/60"
-              : "border-white/40 text-white bg-white/10 backdrop-blur-sm",
+              : "border-white/50 text-white bg-black/35 backdrop-blur-sm",
           )}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
           aria-controls="mobile-menu"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
+          {open ? "Fechar" : "Menu"}
         </button>
       </div>
 
@@ -175,7 +179,7 @@ export function Header() {
         id="mobile-menu"
         inert={!open}
         className={cn(
-          "lg:hidden overflow-y-auto overscroll-contain transition-[max-height,opacity,margin] duration-500 bg-background/95 backdrop-blur-xl border border-border/80 shadow-elegant",
+          "md:hidden overflow-y-auto overscroll-contain transition-[max-height,opacity,margin] duration-300 bg-background/95 backdrop-blur-xl border border-border/80 shadow-elegant",
           scrolled ? "mx-1 mt-2 rounded-3xl" : "border-x-0",
           open ? "max-h-[calc(100dvh-5.5rem)] opacity-100" : "max-h-0 opacity-0 border-transparent",
         )}
