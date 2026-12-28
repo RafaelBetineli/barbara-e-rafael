@@ -422,13 +422,10 @@ function EnvelopeStageView({
               ) : (
                 <div
                   className={cn(
-                    "space-y-0.5 sm:space-y-1.5 transition-all duration-300",
+                    "pb-1 sm:pb-3 transition-all duration-300",
                     showLetterSheet ? "opacity-35 translate-y-1" : "opacity-100 translate-y-0",
                   )}
                 >
-                  <p className="font-display text-base sm:text-xl text-foreground">
-                    Para {wedding.couple.groom} &amp; {wedding.couple.bride}
-                  </p>
                   <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-primary">
                     <MailOpen
                       size={15}
