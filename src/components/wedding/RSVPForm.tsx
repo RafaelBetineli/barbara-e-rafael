@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 interface RSVPData {
   fullName: string;
   phone: string;
-  email: string;
   guests: number;
 }
 
@@ -21,7 +20,6 @@ type EnvelopeStage =
 const INITIAL: RSVPData = {
   fullName: "",
   phone: "",
-  email: "",
   guests: 1,
 };
 
@@ -690,32 +688,22 @@ function LetterCard({
             </span>
           </div>
 
-          {/* Paragraph 2: Phone & optional email inline */}
+          {/* Paragraph 2: Cell phone */}
           <div
             className="animate-field-rise text-base sm:text-[17px] leading-[1.9] sm:leading-[2.3] text-foreground/90"
             style={stagger(120)}
           >
-            <span>Para combinarmos qualquer detalhe até lá, meu telefone é </span>
+            <span>Vocês podem me chamar no celular </span>
             <input
               required
               type="tel"
               minLength={8}
               maxLength={30}
-              aria-label="Telefone ou WhatsApp"
+              aria-label="Número de celular"
               value={data.phone}
               onChange={(e) => update("phone", e.target.value)}
               placeholder="(00) 00000-0000 *"
               className={cn(inlineInputCls, "w-44 sm:w-48")}
-            />
-            <span> e meu e-mail é </span>
-            <input
-              type="email"
-              maxLength={254}
-              aria-label="E-mail (opcional)"
-              value={data.email}
-              onChange={(e) => update("email", e.target.value)}
-              placeholder="voce@email.com (opcional)"
-              className={cn(inlineInputCls, "w-56 sm:w-64")}
             />
             <span>.</span>
           </div>
@@ -723,7 +711,7 @@ function LetterCard({
           {/* Live handwritten signature + Fold & Seal CTA */}
           <div
             className="animate-field-rise pt-3 border-t border-gold/20 flex flex-col sm:flex-row sm:items-end justify-between gap-5"
-            style={stagger(200)}
+            style={stagger(160)}
           >
             <div className="text-left sm:text-left">
               <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">

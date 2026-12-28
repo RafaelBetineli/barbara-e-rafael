@@ -3,7 +3,6 @@
 export interface RSVPPayload {
   full_name: string;
   phone: string;
-  email: string | null;
   guest_count: number;
   dietary_restrictions: string | null;
 }
