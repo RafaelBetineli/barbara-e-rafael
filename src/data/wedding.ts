@@ -8,8 +8,7 @@ export const wedding = {
   city: "Mairiporã - São Paulo",
   email: [] as string[],
   instagram: [] as { label: string; href: string }[],
-  tagline:
-    "O fim de uma tarde de verão e o início de uma vida inteira juntos!",
+  tagline: "O fim de uma tarde de verão e o início de uma vida inteira juntos!",
   rsvpDeadline: "",
   footerQuote: "Contando os dias para brindar com você",
 };

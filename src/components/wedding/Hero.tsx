@@ -49,7 +49,7 @@ export function Hero() {
       <SunMotes tone="sun" className="hidden hero-wide:block" />
 
       {/* Content */}
-      <div className="hero-content relative z-10 flex flex-col items-center justify-end hero-wide:justify-center min-h-[100svh] px-4 hero-wide:px-5 pt-[53svh] pb-[clamp(1.5rem,6svh,4rem)] hero-wide:py-28 text-center text-white">
+      <div className="hero-content relative z-10 flex flex-col items-center justify-end hero-wide:justify-center min-h-[100svh] px-4 hero-wide:px-5 pt-[45svh] pb-[clamp(1rem,5svh,4rem)] hero-wide:py-28 text-center text-white">
         <span className="divider-gold hidden hero-wide:inline-flex text-white/90">
           <span className="divider-gold-line" />
           <span>Reserve essa data</span>
@@ -73,7 +73,7 @@ export function Hero() {
           </span>
         </div>
 
-        <p className="mt-3 hero-wide:mt-5 max-w-[19rem] hero-wide:max-w-md text-white/90 hero-wide:text-white/80 text-sm hero-wide:text-base leading-relaxed text-balance hidden [@media(min-height:42rem)]:block hero-wide:block">
+        <p className="mt-3 hero-wide:mt-5 max-w-[19rem] hero-wide:max-w-md text-white/95 hero-wide:text-white/80 text-sm hero-wide:text-base leading-relaxed text-balance">
           {wedding.tagline}
         </p>
 
