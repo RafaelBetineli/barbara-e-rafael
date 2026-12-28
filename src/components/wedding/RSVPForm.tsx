@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Check, Feather, Mail, MailOpen, Pencil, Send, Sparkles } from "lucide-react";
+import { Check, Mail, MailOpen, Pencil, Send, Sparkles } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 import { Reveal } from "./Reveal";
 import { BotanicalCrest, SunMotes } from "./Ornaments";
@@ -13,8 +13,6 @@ interface RSVPData {
   phone: string;
   email: string;
   guests: number;
-  message: string;
-  publishMessage: boolean;
 }
 
 type EnvelopeStage =
@@ -25,8 +23,6 @@ const INITIAL: RSVPData = {
   phone: "",
   email: "",
   guests: 1,
-  message: "",
-  publishMessage: false,
 };
 
 function prefersReducedMotion() {
@@ -537,7 +533,6 @@ function EnvelopeStageView({
               {data.guests} {data.guests === 1 ? "convidado" : "convidados"}
             </strong>{" "}
             está selada no envelope ({data.phone}).
-            {data.message.trim() ? " Seu bilhete no verso também foi guardado." : ""}
           </p>
 
           {submitError && (
@@ -723,45 +718,6 @@ function LetterCard({
               className={cn(inlineInputCls, "w-56 sm:w-64")}
             />
             <span>.</span>
-          </div>
-
-          {/* P.S. Lined stationery note */}
-          <div className="animate-field-rise space-y-3" style={stagger(160)}>
-            <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.22em] text-gold font-medium">
-              <Feather size={13} className="text-primary" />
-              <span>P.S. · Bilhete para os noivos</span>
-            </div>
-
-            <textarea
-              rows={3}
-              value={data.message}
-              maxLength={2000}
-              aria-label="Mensagem para os noivos"
-              onChange={(e) => {
-                update("message", e.target.value);
-                if (!e.target.value.trim()) update("publishMessage", false);
-              }}
-              placeholder="Escreva aqui um recado, desejo ou conselho para guardarmos..."
-              className="w-full resize-none rounded-xl border border-gold/25 bg-[linear-gradient(transparent_calc(1.95rem_-_1px),oklch(0.72_0.13_78_/_0.18)_calc(1.95rem))] bg-[length:100%_1.95rem] px-4 py-1 text-base leading-[1.95rem] text-foreground placeholder:text-muted-foreground/55 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/50 transition"
-            />
-
-            <label
-              className={cn(
-                "flex items-start gap-3 rounded-xl border border-gold/25 bg-champagne/45 px-4 py-2.5 text-sm leading-relaxed transition",
-                data.message.trim()
-                  ? "cursor-pointer text-foreground/85 hover:border-primary/40"
-                  : "cursor-not-allowed text-muted-foreground/60",
-              )}
-            >
-              <input
-                type="checkbox"
-                checked={data.publishMessage}
-                disabled={!data.message.trim()}
-                onChange={(e) => update("publishMessage", e.target.checked)}
-                className="mt-1 h-4 w-4 shrink-0 accent-primary"
-              />
-              Autorizo que meu nome e este bilhete apareçam no mural público do site.
-            </label>
           </div>
 
           {/* Live handwritten signature + Fold & Seal CTA */}

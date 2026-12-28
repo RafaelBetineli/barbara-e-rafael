@@ -6,7 +6,11 @@ export interface RSVPPayload {
   email: string | null;
   guest_count: number;
   dietary_restrictions: string | null;
-  message: string | null;
+}
+
+export interface MessagePayload {
+  name: string;
+  message: string;
   message_public: boolean;
 }
 
@@ -19,6 +23,10 @@ export interface PublicMessage {
 
 export async function submitRSVP(_payload: RSVPPayload): Promise<void> {
   throw new Error("RSVP backend not configured yet");
+}
+
+export async function submitMessage(_payload: MessagePayload): Promise<void> {
+  throw new Error("Message backend not configured yet");
 }
 
 export async function loadPublicMessages(): Promise<PublicMessage[]> {
