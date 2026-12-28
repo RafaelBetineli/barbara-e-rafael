@@ -4,7 +4,7 @@ import jardim from "@/assets/couple/jardim.jpg.asset.json";
 import casal4648 from "@/assets/couple/casal-4648.jpg.asset.json";
 import maos from "@/assets/couple/maos.jpg.asset.json";
 import villaVezzaneCeremony from "@/assets/venue/villa-vezzane-cerimonia.jpg";
-import brMonogram from "@/assets/monogram/br-monograma.png";
+import brMonogram from "@/assets/monogram/br-letras.webp";
 
 export const heroImage = girassois.url;
 export const ceremonyImage = villaVezzaneCeremony;

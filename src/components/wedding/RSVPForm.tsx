@@ -138,11 +138,8 @@ export function RSVPForm() {
       await submitRSVP({
         full_name: data.fullName.trim().replace(/\s+/g, " "),
         phone: data.phone.trim(),
-        email: data.email.trim() || null,
-        guest_count: data.guests,
+        guest_count: guestCount(data),
         dietary_restrictions: null,
-        message: data.message.trim() || null,
-        message_public: Boolean(data.message.trim()) && data.publishMessage,
       });
       clearTransitions();
       setStage("sending");
@@ -519,7 +516,7 @@ function EnvelopeStageView({
               <img
                 src={monogramImage}
                 alt={`Selo ${wedding.initials}`}
-                className="h-9 w-9 sm:h-11 sm:w-11 object-contain brightness-0 invert drop-shadow-sm"
+                className="w-8 sm:w-12 object-contain drop-shadow-[0_1px_2px_rgba(60,18,5,0.65)]"
               />
             </div>
           </div>
@@ -616,7 +613,7 @@ function LetterCard({
           src={monogramImage}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute right-6 top-16 h-24 w-24 object-contain opacity-[0.045] select-none"
+          className="pointer-events-none absolute right-6 top-16 h-24 w-24 object-contain opacity-10 select-none"
         />
 
         <form onSubmit={onSubmit} className="relative space-y-4 sm:space-y-6">

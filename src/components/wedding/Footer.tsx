@@ -1,6 +1,7 @@
 import { ArrowUp, Heart, Instagram, Mail, MapPin } from "lucide-react";
 import { BotanicalCrest } from "./Ornaments";
 import { ceremony, wedding } from "@/data/wedding";
+import { monogramImage } from "@/data/gallery";
 
 export function Footer() {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ceremony.fullAddress)}`;
@@ -12,9 +13,11 @@ export function Footer() {
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="text-center">
-          <div className="mx-auto mb-4 sm:mb-6 inline-flex size-13 sm:size-16 items-center justify-center rounded-full border border-gold/35 bg-white/5 font-display whitespace-nowrap text-base sm:text-xl text-sun shadow-card">
-            {wedding.initials}
-          </div>
+          <img
+            src={monogramImage}
+            alt={wedding.initials}
+            className="mx-auto mb-4 w-16 sm:mb-6 sm:w-20"
+          />
 
           <div className="block">
             <span className="divider-gold">
