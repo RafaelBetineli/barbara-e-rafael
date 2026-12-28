@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 interface RSVPData {
   fullName: string;
   phone: string;
-  guests: number;
+  companions: string;
 }
 
 type EnvelopeStage =
@@ -20,8 +20,17 @@ type EnvelopeStage =
 const INITIAL: RSVPData = {
   fullName: "",
   phone: "",
-  guests: 1,
+  companions: "0",
 };
+
+function guestCount(data: RSVPData) {
+  return Number(data.companions) + 1;
+}
+
+function guestSummary(data: RSVPData) {
+  const total = guestCount(data);
+  return `${total} ${total === 1 ? "pessoa" : "pessoas"}`;
+}
 
 function prefersReducedMotion() {
   return (
@@ -408,9 +417,7 @@ function EnvelopeStageView({
                   </p>
                   <p className="font-display text-base sm:text-lg text-foreground">
                     {addressedName || "Convidado"} ·{" "}
-                    <span className="text-primary">
-                      {data.guests} {data.guests === 1 ? "pessoa" : "pessoas"}
-                    </span>
+                    <span className="text-primary">{guestSummary(data)}</span>
                   </p>
                 </div>
               ) : (
@@ -526,11 +533,9 @@ function EnvelopeStageView({
             Tudo pronto para o envio?
           </h3>
           <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-            {guestFirstName ? `${guestFirstName}, ` : ""}sua carta-resposta para{" "}
-            <strong className="font-medium text-foreground">
-              {data.guests} {data.guests === 1 ? "convidado" : "convidados"}
-            </strong>{" "}
-            está selada no envelope ({data.phone}).
+            {guestFirstName ? `${guestFirstName}, ` : ""}sua confirmação inclui{" "}
+            <strong className="font-medium text-foreground">{guestSummary(data)}</strong> no total.
+            Seu celular é {data.phone}.
           </p>
 
           {submitError && (
@@ -655,40 +660,34 @@ function LetterCard({
                 className={cn(inlineInputCls, "w-56 sm:w-64 font-display")}
               />
             </span>
-            <span>, recebi o convite com muita alegria e estarei presente com </span>
-            <span
-              className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-champagne/80 px-1.5 py-1 align-middle shadow-card"
-              role="radiogroup"
-              aria-label="Quantidade de convidados"
-            >
-              {[1, 2, 3, 4, 5].map((n) => {
-                const active = data.guests === n;
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => update("guests", n)}
-                    className={cn(
-                      "size-10 sm:size-7 rounded-full text-sm sm:text-xs font-semibold transition-all",
-                      active
-                        ? "bg-primary text-primary-foreground shadow-soft scale-105"
-                        : "text-foreground/75 hover:bg-blush hover:text-foreground",
-                    )}
-                  >
-                    {n}
-                  </button>
-                );
-              })}
-            </span>
-            <span>
-              {" "}
-              {data.guests === 1 ? "pessoa" : "pessoas"} para brindar esse fim de tarde com vocês.
-            </span>
+            <span>, confirmo com alegria que estarei com vocês nesse dia!</span>
           </div>
 
-          {/* Paragraph 2: Cell phone */}
+          <div
+            className="animate-field-rise text-base sm:text-[17px] leading-relaxed text-foreground/90"
+            style={stagger(100)}
+          >
+            <label className="inline-flex items-center gap-3">
+              Acompanhantes
+              <input
+                required
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]+"
+                maxLength={15}
+                title="Digite um número inteiro a partir de zero."
+                aria-describedby="companions-hint"
+                value={data.companions}
+                onFocus={(event) => event.currentTarget.select()}
+                onChange={(event) => update("companions", event.target.value)}
+                className={cn(inlineInputCls, "w-20 text-center tabular-nums")}
+              />
+            </label>
+            <p className="mt-1 text-sm text-muted-foreground" id="companions-hint">
+              Conte apenas quem vai com você. Se for só você, deixe 0.
+            </p>
+          </div>
+
           <div
             className="animate-field-rise text-base sm:text-[17px] leading-[1.9] sm:leading-[2.3] text-foreground/90"
             style={stagger(120)}
@@ -700,6 +699,7 @@ function LetterCard({
               minLength={8}
               maxLength={30}
               aria-label="Número de celular"
+              autoComplete="tel"
               value={data.phone}
               onChange={(e) => update("phone", e.target.value)}
               placeholder="(00) 00000-0000 *"
@@ -766,9 +766,7 @@ function SentCard({ data, onReset }: { data: RSVPData; onReset: () => void }) {
           <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-gold/35 bg-champagne/65 px-5 py-2 text-xs font-medium text-foreground/85">
             <span>{data.fullName.trim() || firstName}</span>
             <span className="h-1 w-1 rounded-full bg-primary" aria-hidden="true" />
-            <span>
-              {data.guests} {data.guests === 1 ? "convidado" : "convidados"}
-            </span>
+            <span>{guestSummary(data)}</span>
             <span className="h-1 w-1 rounded-full bg-primary" aria-hidden="true" />
             <span>{wedding.dateShort}</span>
           </div>
