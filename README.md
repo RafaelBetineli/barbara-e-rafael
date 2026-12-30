@@ -1,49 +1,54 @@
-# Bárbara & Rafael — Site de Casamento
+# Bárbara & Rafael
 
-Site do casamento de Bárbara e Rafael (**25 de fevereiro de 2028 · 16h30 · Villa Vezzane, Mairiporã/SP**), construído com React, TanStack Start, Vite e Tailwind CSS v4.
+Site de casamento em React, TanStack Start e Tailwind CSS. Um Worker serve o site e a API, com um banco Cloudflare D1 por ambiente.
 
-- **Aplicação publicada:** https://barbara-e-rafael.lovable.app
-- **Editor no Lovable:** https://lovable.dev/projects/6fc709d8-c034-44a3-bd65-60cdbca345a5
+## Desenvolvimento no WSL
 
-## Estrutura do projeto
-
-```text
-├── public/                 # Arquivos estáticos servidos na raiz (favicon, robots.txt)
-├── src/
-│   ├── assets/             # Fotos do casal (.asset.json), local e monograma
-│   ├── components/
-│   │   ├── ui/             # Primitivos de UI utilizados pelo projeto
-│   │   └── wedding/        # Seções e ornamentos da página do casamento
-│   ├── data/               # Conteúdo do site (casal, galeria, padrinhos, presentes, pix, FAQ)
-│   ├── hooks/              # Hooks React (ex.: animação de reveal ao rolar)
-│   ├── lib/                # Utilitários (Pix estático, stub de backend, classes, erros)
-│   ├── routes/             # Rotas do TanStack Router (__root.tsx e index.tsx)
-│   └── test/               # Configuração e testes com Vitest
-├── AGENTS.md               # Convenções do projeto e integração com o Lovable
-├── package.json            # Dependências e scripts
-└── vite.config.ts          # Configuração do Vite e TanStack Start
-```
-
-## Conteúdo e estado atual
-
-- O conteúdo das seções fica centralizado em `src/data/*`. Seções com listas vazias (`story`, `reception`, `gifts`, `groomsmen`) permanecem ocultas automaticamente em `src/routes/index.tsx` (ou exibem aviso de "em andamento" no caso de padrinhos).
-- O envio de confirmação de presença e mural de recados usa atualmente o stub `src/lib/backend.ts` até que um back-end seja conectado.
-
-## Desenvolvimento local
+Use Node.js 24 e Bun no Ubuntu. O Bun instala as versões do `bun.lock`. Se as dependências já estiverem instaladas, basta executar `npm run dev`.
 
 ```sh
-bun install
-bun run dev
+bun install --frozen-lockfile
+npm run cf:types
+npm run dev
 ```
 
-### Scripts disponíveis
+O servidor usa a porta 8080 por padrão. Consulte a URL impressa pelo Vite se a porta estiver ocupada. O comando aplica as migrações locais pendentes antes de iniciar o Worker. Os dados locais ficam em `.wrangler/state` e não exigem login na Cloudflare.
 
-| Comando             | Descrição                                           |
-| ------------------- | --------------------------------------------------- |
-| `bun run dev`       | Inicia o servidor de desenvolvimento Vite           |
-| `bun run build`     | Gera o build de produção                            |
-| `bun run preview`   | Pré-visualiza o build localmente                    |
-| `bun run lint`      | Executa ESLint + verificação de formatação Prettier |
-| `bun run typecheck` | Executa verificação de tipos com `tsc --noEmit`     |
-| `bun run format`    | Formata os arquivos com Prettier                    |
-| `bun run test`      | Executa a suíte de testes com Vitest                |
+Abra `/api/health` na mesma origem do site. A resposta deve conter `status` igual a `ok` e `environment` igual a `development`. O código HTTP 503 indica que o banco ou o esquema inicial está indisponível.
+
+## Ambientes
+
+| Ambiente | Worker | Banco D1 | Build |
+| --- | --- | --- | --- |
+| Local | barbara-e-rafael-dev | barbara-e-rafael-dev (simulado) | `npm run build` |
+| Homologação | barbara-e-rafael-staging | barbara-e-rafael-staging | `npm run build:staging` |
+| Produção | barbara-e-rafael | barbara-e-rafael-production | `npm run build:production` |
+
+O plugin da Cloudflare seleciona o ambiente durante o build. Os scripts de publicação refazem o build antes de publicar. Em CI, selecione o build específico do ambiente e use `npx wrangler deploy` no mesmo diretório após o build. Evite publicar diretamente os artefatos de um build local.
+
+Use `.dev.vars` para segredos locais e configure os segredos remotos separadamente por ambiente. Nunca coloque credenciais em variáveis `VITE_*` ou no repositório.
+
+## Validação e publicação
+
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Para administrar recursos remotos pelo WSL, autentique-se com `npx wrangler login`. Confira a conta com `npx wrangler whoami`. Crie novas migrações numeradas em `migrations/` e teste primeiro com `npm run db:migrate:local`. Mantenha as alterações compatíveis com o Worker em execução.
+
+| Ação remota | Homologação | Produção |
+| --- | --- | --- |
+| Aplicar migrações | `npm run db:migrate:staging` | `npm run db:migrate:production` |
+| Publicar Worker e arquivos estáticos | `npm run deploy:staging` | `npm run deploy:production` |
+
+Valide o site e `/api/health` em homologação antes de repetir a sequência em produção. Os comandos de publicação não aplicam migrações remotas.
+
+## Estrutura e escopo
+
+- `src/server.ts` encaminha as rotas de API para `src/server/api.ts` e as páginas para o TanStack Start.
+- `wrangler.jsonc` define os Workers, a variável `APP_ENV` e a conexão `DB` de cada ambiente. Execute `npm run cf:types` após alterar os bindings.
+- `migrations/0001_invitation.sql` cria as tabelas de confirmações e recados. O envio dos formulários ainda depende da implementação das rotas e da substituição dos stubs em `src/lib/backend.ts`.
+- `src/data/` contém o conteúdo do site. Seções vazias ficam ocultas, com aviso em Padrinhos. Os exemplos de presentes são exclusivos do desenvolvimento e não processam pagamentos.
