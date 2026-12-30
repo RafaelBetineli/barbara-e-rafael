@@ -1,0 +1,36 @@
+{
+  "name": "barbara-e-rafael-dev",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+  "vars": { "APP_ENV": "development" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "barbara-e-rafael-dev", "database_id": "local-only" },
+  ],
+  "env": {
+    "staging": {
+      "name": "barbara-e-rafael-staging",
+      "vars": { "APP_ENV": "staging" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "barbara-e-rafael-staging",
+          "database_id": "51532bed-91c2-4bef-b599-804530342cd1",
+        },
+      ],
+    },
+    "production": {
+      "name": "barbara-e-rafael",
+      "vars": { "APP_ENV": "production" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "barbara-e-rafael-production",
+          "database_id": "5549602f-9849-4c01-bfc4-3c8ea21c50d3",
+        },
+      ],
+    },
+  },
+}
