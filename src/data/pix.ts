@@ -1,11 +1,13 @@
 import { createStaticPixPayload } from "@/lib/pix";
 
-// Preencher com os dados reais de Pix. Os presentes ficam ocultos enquanto não houver chave.
+// Dados públicos do QR Code. Prefira uma chave aleatória.
 export const pix = {
   key: "",
   merchantName: "",
   merchantCity: "",
-  description: "Presente casamento",
-} as const;
+};
 
-export const pixCopyPaste = pix.key ? createStaticPixPayload(pix) : "";
+export function giftPix(priceInCents: number) {
+  if (!pix.key.trim() || !pix.merchantName.trim() || !pix.merchantCity.trim()) return null;
+  return createStaticPixPayload({ ...pix, priceInCents });
+}

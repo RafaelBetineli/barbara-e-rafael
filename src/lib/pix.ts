@@ -1,5 +1,6 @@
 interface StaticPixPayloadData {
   key: string;
+  priceInCents: number;
   merchantName: string;
   merchantCity: string;
   description?: string;
@@ -8,11 +9,14 @@ interface StaticPixPayloadData {
 
 export function createStaticPixPayload({
   key,
+  priceInCents,
   merchantName,
   merchantCity,
   description,
   transactionId = "***",
 }: StaticPixPayloadData) {
+  if (!Number.isSafeInteger(priceInCents) || priceInCents <= 0 || priceInCents > 999999999999)
+    throw new RangeError("Valor Pix inválido");
   const merchantAccount = [
     field("00", "BR.GOV.BCB.PIX"),
     field("01", key.trim().toLowerCase()),
@@ -26,6 +30,7 @@ export function createStaticPixPayload({
     field("26", merchantAccount),
     field("52", "0000"),
     field("53", "986"),
+    field("54", (priceInCents / 100).toFixed(2)),
     field("58", "BR"),
     field("59", normalizeText(merchantName, 25)),
     field("60", normalizeText(merchantCity, 15)),
@@ -38,6 +43,7 @@ export function createStaticPixPayload({
 
 function field(id: string, value: string) {
   const length = new TextEncoder().encode(value).length;
+  if (length > 99) throw new RangeError("Campo Pix muito longo");
   return `${id}${String(length).padStart(2, "0")}${value}`;
 }
 
